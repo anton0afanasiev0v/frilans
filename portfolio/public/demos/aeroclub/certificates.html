@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@200..800&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+  <title>1 Аэроклуб СПб — Подарочные сертификаты на прыжок с парашютом</title>
+  <meta name="description" content="Подарочные сертификаты на прыжок с парашютом в СПб: тандем, самостоятельные прыжки, детский #ЯПтичка, видео и VIP. Онлайн-оплата.">
+  <noscript><style>.reveal{opacity:1!important;transform:none!important;transition:none}</style></noscript>
+  <link rel="stylesheet" href="styles.css?v=10">
+</head>
+<body>
+
+<a class="skip-link" href="#main"><span data-i18n="skip_to_content">Перейти к содержимому</span></a>
+
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="logo">1 Аэроклуб СПб</a>
+    <nav class="site-nav">
+      <a href="index.html#booking"><span data-i18n="nav_jumps">Прыжки с парашютом</span></a>
+      <a href="certificates.html" aria-current="page"><span data-i18n="nav_certs">Сертификаты</span></a>
+      <a href="prices.html"><span data-i18n="nav_prices">Цены</span></a>
+      <a href="index.html#conditions"><span data-i18n="nav_about">О нас</span></a>
+      <a href="#contacts"><span data-i18n="nav_contacts">Контакты</span></a>
+    </nav>
+    <div class="lang-menu" id="lang-menu">
+      <button type="button" class="lang-trigger" id="lang-trigger" aria-haspopup="menu" aria-expanded="false" aria-label="Язык интерфейса">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3a15.3 15.3 0 0 1 4 9 15.3 15.3 0 0 1-4 9 15.3 15.3 0 0 1-4-9 15.3 15.3 0 0 1 4-9z"></path></svg>
+        <span id="lang-current">RU</span>
+        <svg class="lang-trigger__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+      </button>
+      <div class="lang-popover" id="lang-popover" role="menu" aria-labelledby="lang-trigger" hidden>
+        <button type="button" class="lang-option active" role="menuitemradio" aria-checked="true" data-lang="ru"><span>Русский</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg></button>
+        <button type="button" class="lang-option" role="menuitemradio" aria-checked="false" data-lang="en"><span>English</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg></button>
+        <button type="button" class="lang-option" role="menuitemradio" aria-checked="false" data-lang="zh"><span>中文</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg></button>
+      </div>
+    </div>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Переключить тему">
+      <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.2 4.2l1.8 1.8M17.9 17.9l1.8 1.8M19.8 4.2l-1.8 1.8M6.1 17.9l-1.8 1.8"/></svg>
+      <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+    <a href="tel:+78129202748" class="header-phone">8 (812) 920-27-48</a>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Меню" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero hero--plain hero--compact">
+    <img class="hero__bg hero__bg--soft" src="img/photos/hero.jpg" alt="" aria-hidden="true" decoding="async" fetchpriority="high" width="1920" height="1446">
+    <div class="container">
+      <span class="hero__badge" data-i18n="cert_hero_badge">Подарочные сертификаты</span>
+      <h1><span data-i18n="cert_hero_h1_pre">Подарочный сертификат</span> <em data-i18n="cert_hero_h1_em">на прыжок с парашютом</em></h1>
+      <p data-i18n="cert_hero_lead">Лучший подарок — впечатление на всю жизнь. 12 сертификатов: тандем, самостоятельный прыжок, детский, с видео и VIP. Онлайн-оплата, сертификат приходит на email сразу.</p>
+      <div class="hero__cta">
+        <a class="btn btn--primary" href="#certificates" data-i18n="cert_hero_cta1">Выбрать сертификат</a>
+        <a class="btn btn--ghost" href="index.html#booking" data-i18n="cert_hero_cta2">Записаться на прыжок</a>
+      </div>
+    </div>
+    <div class="hero__rail" aria-hidden="true">
+      <span>4000 M</span><span>3000</span><span>2000</span><span>1000</span><span>0</span>
+    </div>
+  </section>
+
+  <section id="certificates" class="section reveal">
+    <div class="container">
+      <div class="section-head">
+        <h2 data-i18n="certs_title">Все сертификаты</h2>
+        <p data-i18n="certs_lead">Цены и условия — как на действующем сайте клуба. Срок действия, аэродром и состав указаны в каждой карточке.</p>
+      </div>
+
+      <div class="cert-filters" id="cert-filters" role="group" aria-label="Фильтр сертификатов">
+        <button type="button" class="chip chip--active" data-filter="all" aria-pressed="true"><span data-i18n="filter_all">Все</span> <span class="chip__count">12</span></button>
+        <button type="button" class="chip" data-filter="tandem" aria-pressed="false"><span data-i18n="filter_tandem">Тандем</span> <span class="chip__count">7</span></button>
+        <button type="button" class="chip" data-filter="solo" aria-pressed="false"><span data-i18n="filter_solo">Самостоятельные</span> <span class="chip__count">3</span></button>
+        <button type="button" class="chip" data-filter="kids" aria-pressed="false"><span data-i18n="filter_kids">Детям</span> <span class="chip__count">1</span></button>
+        <button type="button" class="chip" data-filter="video" aria-pressed="false"><span data-i18n="filter_video">С видео</span> <span class="chip__count">5</span></button>
+        <button type="button" class="chip" data-filter="vip" aria-pressed="false"><span data-i18n="filter_vip">VIP</span> <span class="chip__count">1</span></button>
+      </div>
+
+      <div class="certs-grid" id="certs-grid"></div>
+      <p class="certs-empty" id="certs-empty" hidden data-i18n="certs_empty">Ничего не найдено — попробуйте другой фильтр.</p>
+    </div>
+  </section>
+
+  <section class="section section--tinted reveal">
+    <div class="container">
+      <div class="section-head">
+        <h2 data-i18n="how_title">Как получить сертификат</h2>
+        <p data-i18n="how_lead">Три шага — и подарок готов. Оплата на защищённой странице ЮKassa.</p>
+      </div>
+      <div class="steps steps--three">
+        <div class="step">
+          <div class="step__num">1</div>
+          <h3 data-i18n="how1_t">Выберите сертификат</h3>
+          <p data-i18n="how1_p">Тандем, самостоятельный прыжок, детский или VIP — с видео или без. Нажмите «Выбрать» и заполните данные получателя.</p>
+        </div>
+        <div class="step">
+          <div class="step__num">2</div>
+          <h3 data-i18n="how2_t">Оплатите онлайн</h3>
+          <p data-i18n="how2_p">Картой или через СБП. Сертификат именной: указан тот, кто будет прыгать. Срок действия — от 6 месяцев до года.</p>
+        </div>
+        <div class="step">
+          <div class="step__num">3</div>
+          <h3 data-i18n="how3_t">Получите на email</h3>
+          <p data-i18n="how3_p">Сертификат и инструкция приходят сразу после оплаты. Получателю останется выбрать аэродром и дату прыжка.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="checkout" class="section reveal">
+    <div class="container">
+      <div class="section-head">
+        <h2 data-i18n="checkout_title">Оформление сертификата</h2>
+        <p data-i18n="checkout_lead">Укажите данные получателя — сертификат и инструкция придут на email после оплаты.</p>
+      </div>
+
+      <div class="checkout" id="checkout-box">
+        <div class="checkout__summary">
+          <h3 data-i18n="sum_title">Итог заказа</h3>
+          <div class="summary-row"><span data-i18n="sum_cert">Сертификат</span><span id="sum-name">—</span></div>
+          <div class="summary-row"><span data-i18n="sum_validity">Срок действия</span><span id="sum-validity">—</span></div>
+          <div class="summary-row"><span data-i18n="sum_airfield">Аэродром</span><span id="sum-airfield">—</span></div>
+          <div class="summary-row summary-row--total"><span data-i18n="sum_total">К оплате</span><span id="sum-price">0 ₽</span></div>
+        </div>
+        <form class="checkout__form" id="checkout-form" novalidate>
+          <label for="f-owner" data-i18n="f_owner">ФИО владельца сертификата — того, кто будет прыгать *</label>
+          <input type="text" id="f-owner" name="owner" autocomplete="name" placeholder="Иванова Анна Сергеевна" required>
+          <label for="f-giver" data-i18n="f_giver">Ваше имя (если покупаете в подарок)</label>
+          <input type="text" id="f-giver" name="giver" autocomplete="name" placeholder="Петров Петр Петрович">
+          <label for="f-email" data-i18n="f_email">Email — сюда придёт сертификат *</label>
+          <input type="email" id="f-email" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
+          <label for="f-phone" data-i18n="f_phone">Телефон *</label>
+          <input type="tel" id="f-phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" required>
+          <label class="consent">
+            <input type="checkbox" id="f-consent" required>
+            <span data-i18n="consent">Согласен с условиями сертификата. Сертификат является именным невозвратным авиабилетом. Денежный эквивалент не выплачивается. При неявке на рейс или истечении срока действия оплата не возвращается.</span>
+          </label>
+          <p class="form-error" id="form-error" role="alert" hidden data-i18n="form_error">Выберите сертификат и заполните обязательные поля.</p>
+          <button class="btn btn--primary btn--block" type="submit" id="pay-btn"><span data-i18n="pay_btn">Оплатить</span> <span id="pay-amount">0 ₽</span></button>
+          <p class="checkout__note" data-i18n="pay_note">Оплата картой или через СБП на защищённой странице ЮKassa. Сертификат придёт на почту сразу после оплаты.</p>
+        </form>
+      </div>
+
+      <div class="notice">
+        <strong data-i18n="notice_t">Если браузер предупреждает об оплате</strong>
+        <p data-i18n="notice_p">Из-за ограничений в работе иностранных сертификатов на российских платформах зарубежные браузеры могут показывать предупреждение. Откройте оплату в Яндекс Браузере или позвоните нам — пришлём QR-код на оплату.</p>
+      </div>
+
+      <div class="success" id="success-panel" role="status" hidden>
+        <div class="success__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 6"/></svg></div>
+        <h3 id="success-title" data-i18n="success_title">Сертификат оплачен!</h3>
+        <div class="status">
+          <div class="status__step status__step--done" data-i18n="status_1">Оплачено</div>
+          <div class="status__step status__step--done" data-i18n="status_2">Отправлен получателю</div>
+          <div class="status__step" data-i18n="status_3">Запись на прыжок</div>
+        </div>
+        <p><span data-i18n="success_note">Сертификат отправлен на email</span> <span id="sum-email"></span>. <span data-i18n="success_note2">Получатель может записаться на прыжок: нам нужно знать аэродром и удобную дату.</span></p>
+        <button class="btn btn--dark" id="pay-reset" type="button" data-i18n="reset_btn">Выбрать другой сертификат</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="contacts">
+  <div class="container">
+    <div data-i18n="footer_copy">© 2026 1 Аэроклуб СПб</div>
+    <div><span data-i18n="footer_tag">Тандем прыжки в СПб</span> — <strong data-i18n="footer_slogan">Прыгайте с лучшими!</strong></div>
+    <div><a href="tel:+78129202748">8 (812) 920-27-48</a> · <a href="mailto:1aeroclubspb@mail.ru">1aeroclubspb@mail.ru</a></div>
+    <div class="site-footer__credits">
+      Фото:
+      <a href="https://commons.wikimedia.org/wiki/File:AFF_Level_1_-_Skydive_Langar.jpg" rel="noopener" target="_blank">Tony Danbury</a> —
+      <a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener" target="_blank">CC BY 2.0</a>,
+      <a href="https://commons.wikimedia.org/wiki/File:Parachuting_at_the_Lublin-Radawiec_airfield,_2022_03.jpg" rel="noopener" target="_blank">Jakub Hałun</a> (public domain),
+      <a href="https://commons.wikimedia.org/wiki/File:Group_of_Skydivers_in_Freefall_Formation_at_Sunset.jpg" rel="noopener" target="_blank">Rstpch</a>,
+      <a href="https://commons.wikimedia.org/wiki/File:Parachute_Landing_at_Sunset_Over_Open_Field.jpg" rel="noopener" target="_blank">Rstpch</a> и
+      <a href="https://commons.wikimedia.org/wiki/File:Parachuting_sport.jpg" rel="noopener" target="_blank">Irhanz</a> —
+      <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener" target="_blank">CC BY-SA 4.0</a>. Wikimedia Commons.
+    </div>
+  </div>
+</footer>
+
+<script src="i18n.js?v=10"></script>
+<script>
+  const CERTS = [
+    { id: '13', tags: ['solo', 'sale'], img: 'img/cert-13.jpg', badge: { ru: 'Акция «ОСЕНЬ»', en: 'Autumn sale', zh: '秋季促销' },
+      price: 9900,
+      title: { ru: 'Самостоятельный прыжок с высоты 1000 м', en: 'Solo jump from 1,000 m', zh: '1000 米独立跳伞' },
+      validity: { ru: 'до 01.05.2027', en: 'until 01.05.2027', zh: '至 2027-05-01' },
+      airfield: { ru: 'Куммолово, Извара', en: 'Kumolovo, Izvara', zh: 'Kumolovo、Izvara' },
+      desc: { ru: '4 часа наземной подготовки, 15 минут набора высоты. Свободное падение 3 секунды, 3–5 минут под куполом.', en: '4 h ground training, 15 min climb. 3 sec free fall, 3–5 min under canopy.', zh: '4 小时地面训练，15 分钟升空。自由落体 3 秒，伞下 3–5 分钟。' } },
+    { id: '60', tags: ['solo'], img: 'img/cert-60.jpg', badge: { ru: '6 месяцев', en: '6 months', zh: '6 个月' },
+      price: 12700,
+      title: { ru: 'Самостоятельный прыжок с высоты 1000 м', en: 'Solo jump from 1,000 m', zh: '1000 米独立跳伞' },
+      validity: { ru: '6 месяцев', en: '6 months', zh: '6 个月' },
+      airfield: { ru: 'Щеглово, Куммолово', en: 'Shchyoglovo, Kumolovo', zh: 'Shchyoglovo、Kumolovo' },
+      desc: { ru: '4 часа наземной подготовки, 15 минут набора высоты. Свободное падение 3 секунды, 3–5 минут под куполом.', en: '4 h ground training, 15 min climb. 3 sec free fall, 3–5 min under canopy.', zh: '4 小时地面训练，15 分钟升空。自由落体 3 秒，伞下 3–5 分钟。' } },
+    { id: '61', tags: ['solo'], img: 'img/cert-61.jpg', badge: { ru: '1 год', en: '1 year', zh: '1 年' },
+      price: 13400,
+      title: { ru: 'Самостоятельный прыжок с высоты 1000 м', en: 'Solo jump from 1,000 m', zh: '1000 米独立跳伞' },
+      validity: { ru: '1 год', en: '1 year', zh: '1 年' },
+      airfield: { ru: 'Щеглово, Куммолово', en: 'Shchyoglovo, Kumolovo', zh: 'Shchyoglovo、Kumolovo' },
+      desc: { ru: '4 часа наземной подготовки, 15 минут набора высоты. Свободное падение до 3 секунд, 3–5 минут под куполом.', en: '4 h ground training, 15 min climb. Up to 3 sec free fall, 3–5 min under canopy.', zh: '4 小时地面训练，15 分钟升空。自由落体至 3 秒，伞下 3–5 分钟。' } },
+    { id: '62', tags: ['kids', 'video'], img: 'img/cert-62.jpg', badge: { ru: '8–16 лет', en: 'Ages 8–16', zh: '8–16 岁' },
+      price: 9400,
+      title: { ru: '#ЯПтичка — прыжок с высоты до 4000 м', en: '#YAPichka — jump up to 4,000 m', zh: '#ЯПтичка — 最高 4000 米跳伞' },
+      validity: { ru: '6 месяцев', en: '6 months', zh: '6 个月' },
+      airfield: { ru: 'Куммолово, Щеглово, Никольское', en: 'Kumolovo, Shchyoglovo, Nikolskoye', zh: 'Kumolovo、Shchyoglovo、Nikolskoye' },
+      desc: { ru: 'Для детей от 8 до 16 лет. Свободное падение 35–55 секунд, 4–7 минут под куполом.', en: 'For children aged 8–16. Free fall 35–55 sec, 4–7 min under canopy.', zh: '适合 8–16 岁儿童。自由落体 35–55 秒，伞下 4–7 分钟。' } },
+    { id: '63', tags: ['tandem', 'sale'], img: 'img/cert-63.jpg', badge: { ru: 'Акция «ЛЕТО»', en: 'Summer sale', zh: '夏季促销' },
+      price: 14800,
+      title: { ru: 'Акция «ЛЕТО» — тандем прыжок с инструктором', en: 'Summer sale — tandem jump', zh: '夏季促销 — 双人跳伞' },
+      validity: { ru: 'до 01.09.2027', en: 'until 01.09.2027', zh: '至 2027-09-01' },
+      airfield: { ru: 'Куммолово, Щеглово, Никольское', en: 'Kumolovo, Shchyoglovo, Nikolskoye', zh: 'Kumolovo、Shchyoglovo、Nikolskoye' },
+      desc: { ru: 'Высота до 4000 м. Свободное падение 35–50 секунд, 4–7 минут под куполом. Управление парашютом типа «крыло».', en: 'Up to 4,000 m. Free fall 35–50 sec, 4–7 min under canopy. You steer the wing canopy.', zh: '最高 4000 米。自由落体 35–50 秒，伞下 4–7 分钟。可操控翼型降落伞。' } },
+    { id: '64', tags: ['tandem', 'video', 'sale'], img: 'img/cert-64.jpg', badge: { ru: 'ЛЕТО + GoPro', en: 'Summer + GoPro', zh: '夏季 + GoPro' },
+      price: 17300,
+      title: { ru: 'Акция «ЛЕТО» + GoPro — тандем прыжок', en: 'Summer sale + GoPro — tandem jump', zh: '夏季促销 + GoPro — 双人跳伞' },
+      validity: { ru: 'до 01.09.2027', en: 'until 01.09.2027', zh: '至 2027-09-01' },
+      airfield: { ru: 'Куммолово, Щеглово, Никольское', en: 'Kumolovo, Shchyoglovo, Nikolskoye', zh: 'Kumolovo、Shchyoglovo、Nikolskoye' },
+      desc: { ru: 'Высота до 4000 м, свободное падение 35–50 секунд. В стоимость входит видеосъёмка тандем-мастером.', en: 'Up to 4,000 m, 35–50 sec free fall. Includes video by the tandem master.', zh: '最高 4000 米，自由落体 35–50 秒。含伞操手视频拍摄。' } },
+    { id: '65', tags: ['tandem'], img: 'img/cert-65.jpg', badge: { ru: '6 месяцев', en: '6 months', zh: '6 个月' },
+      price: 12900,
+      title: { ru: 'Тандем прыжок с инструктором, до 4000 м', en: 'Tandem jump with instructor, up to 4,000 m', zh: '教练双人跳伞，最高 4000 米' },
+      validity: { ru: '6 месяцев', en: '6 months', zh: '6 个月' },
+      airfield: { ru: 'Куммолово, Щеглово, Никольское', en: 'Kumolovo, Shchyoglovo, Nikolskoye', zh: 'Kumolovo、Shchyoglovo、Nikolskoye' },
+      desc: { ru: 'Свободное падение 35–55 секунд, 4–7 минут под куполом. Приземление — мягко, на ноги инструктора.', en: '35–55 sec free fall, 4–7 min under canopy. Soft landing on the instructor’s feet.', zh: '自由落体 35–55 秒，伞下 4–7 分钟。柔和降落在教练脚上。' } },
+    { id: '66', tags: ['tandem', 'video'], img: 'img/cert-66.jpg', badge: { ru: 'С GoPro', en: 'With GoPro', zh: '含 GoPro' },
+      price: 15400,
+      title: { ru: 'Тандем прыжок + запись GoPro', en: 'Tandem jump + GoPro video', zh: '双人跳伞 + GoPro 录像' },
+      validity: { ru: '6 месяцев', en: '6 months', zh: '6 个月' },
+      airfield: { ru: 'Куммолово, Щеглово, Никольское', en: 'Kumolovo, Shchyoglovo, Nikolskoye', zh: 'Kumolovo、Shchyoglovo、Nikolskoye' },
+      desc: { ru: 'Высота до 4000 м. В стоимость входит видеосъёмка прыжка тандем-мастером.', en: 'Up to 4,000 m. Includes jump video by the tandem master.', zh: '最高 4000 米。含伞操手拍摄的跳伞视频。' } },
+    { id: '67', tags: ['tandem'], img: 'img/cert-67.jpg', badge: { ru: '1 год', en: '1 year', zh: '1 年' },
+      price: 14900,
+      title: { ru: 'Тандем прыжок с инструктором, до 4000 м', en: 'Tandem jump with instructor, up to 4,000 m', zh: '教练双人跳伞，最高 4000 米' },
+      validity: { ru: '12 месяцев', en: '12 months', zh: '12 个月' },
+      airfield: { ru: 'Куммолово, Щеглово, Никольское', en: 'Kumolovo, Shchyoglovo, Nikolskoye', zh: 'Kumolovo、Shchyoglovo、Nikolskoye' },
+      desc: { ru: 'Свободное падение 35–55 секунд, 4–7 минут под куполом. Срок действия сертификата — 12 месяцев.', en: '35–55 sec free fall, 4–7 min under canopy. Certificate valid for 12 months.', zh: '自由落体 35–55 秒，伞下 4–7 分钟。证书有效期 12 个月。' } },
+    { id: '68', tags: ['tandem', 'video'], img: 'img/cert-68.jpg', badge: { ru: 'Год + GoPro', en: 'Year + GoPro', zh: '一年 + GoPro' },
+      price: 17400,
+      title: { ru: 'Тандем прыжок + запись GoPro, 12 месяцев', en: 'Tandem jump + GoPro video, 12 months', zh: '双人跳伞 + GoPro 录像，12 个月' },
+      validity: { ru: '12 месяцев', en: '12 months', zh: '12 个月' },
+      airfield: { ru: 'Куммолово, Щеглово, Никольское', en: 'Kumolovo, Shchyoglovo, Nikolskoye', zh: 'Kumolovo、Shchyoglovo、Nikolskoye' },
+      desc: { ru: 'Высота до 4000 м. В сертификат включена видеосъёмка тандем-мастером, срок действия — 12 месяцев.', en: 'Up to 4,000 m. Includes tandem master video; valid for 12 months.', zh: '最高 4000 米。含伞操手视频，有效期 12 个月。' } },
+    { id: '69', tags: ['tandem', 'video'], img: 'img/cert-69.jpg', badge: { ru: 'Воздушный оператор', en: 'Air operator', zh: '空中操作员' },
+      price: 22400,
+      title: { ru: 'Тандем прыжок + воздушный оператор', en: 'Tandem jump + air operator', zh: '双人跳伞 + 空中操作员' },
+      validity: { ru: '12 месяцев', en: '12 months', zh: '12 个月' },
+      airfield: { ru: 'Куммолово, Щеглово, Никольское', en: 'Kumolovo, Shchyoglovo, Nikolskoye', zh: 'Kumolovo、Shchyoglovo、Nikolskoye' },
+      desc: { ru: 'Высота до 4000 м. В сертификат включена съёмка воздушным оператором — кадры со стороны.', en: 'Up to 4,000 m. Includes filming by a flying air operator — shots from outside.', zh: '最高 4000 米。含空中操作员拍摄——外部视角画面。' } },
+    { id: '3465', tags: ['vip', 'video'], img: 'img/cert-3465.jpg', badge: { ru: 'VIP', en: 'VIP', zh: 'VIP' },
+      price: 24900,
+      title: { ru: 'Прыжок VIP — максимум впечатлений', en: 'VIP jump — the full experience', zh: 'VIP 跳伞 — 极致体验' },
+      validity: { ru: '1 год', en: '1 year', zh: '1 年' },
+      airfield: { ru: 'На выбор', en: 'Airfield of your choice', zh: '自选基地' },
+      desc: { ru: 'Прыжок в тандеме, две видеосъёмки: тандем-мастер и воздушный оператор. Срок действия — 1 год.', en: 'Tandem jump, two videos: tandem master and air operator. Valid for 1 year.', zh: '双人跳伞，两段视频：伞操手与空中操作员。有效期 1 年。' } }
+  ];
+
+  const CERT_TAGS = ['all', 'tandem', 'solo', 'kids', 'video', 'vip'];
+  let certFilter = 'all';
+  let selected = null;
+
+  function pick(obj) {
+    if (obj == null) return '';
+    if (typeof obj === 'string') return obj;
+    return obj[LANG] || obj.ru || '';
+  }
+
+  function money(value) {
+    if (LANG === 'en') return value.toLocaleString('en-US') + ' RUB';
+    if (LANG === 'zh') return value.toLocaleString('zh-CN') + ' 元';
+    return value.toLocaleString('ru-RU') + ' ₽';
+  }
+
+  function renderCerts() {
+    const grid = document.getElementById('certs-grid');
+    if (!grid) return;
+    grid.innerHTML = '';
+    let shown = 0;
+    CERTS.forEach(function (c) {
+      if (certFilter !== 'all' && c.tags.indexOf(certFilter) === -1) return;
+      shown++;
+      const title = pick(c.title);
+      const card = document.createElement('article');
+      card.className = 'cert-card cert-card--clickable';
+      card.dataset.id = c.id;
+      card.dataset.tags = c.tags.join(' ');
+      card.tabIndex = 0;
+      card.setAttribute('role', 'button');
+      card.setAttribute('aria-label', title + ' — ' + money(c.price));
+      card.innerHTML =
+        '<div class="cert-card__media cert-card__media--img">' +
+          '<img src="' + c.img + '" alt="" decoding="async" width="760" height="570">' +
+          '<span class="cert-card__badge">' + pick(c.badge) + '</span>' +
+        '</div>' +
+        '<div class="cert-card__body">' +
+          '<h3>' + title + '</h3>' +
+          '<ul class="cert-card__meta">' +
+            '<li>' + pick(c.validity) + '</li>' +
+            '<li>' + pick(c.airfield) + '</li>' +
+          '</ul>' +
+          '<p class="cert-card__desc">' + pick(c.desc) + '</p>' +
+          '<div class="cert-card__foot">' +
+            '<span class="cert-card__price">' + money(c.price) + '</span>' +
+            '<span class="cert-card__cta">' + tr('cert_cta') + '</span>' +
+          '</div>' +
+        '</div>';
+      const activate = function () { selectCert(c); };
+      card.addEventListener('click', activate);
+      card.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(); }
+      });
+      grid.appendChild(card);
+    });
+    const empty = document.getElementById('certs-empty');
+    if (empty) empty.hidden = shown !== 0;
+  }
+
+  window.renderCerts = renderCerts;
+
+  function selectCert(c) {
+    selected = c;
+    document.getElementById('sum-name').textContent = pick(c.title);
+    document.getElementById('sum-validity').textContent = pick(c.validity);
+    document.getElementById('sum-airfield').textContent = pick(c.airfield);
+    document.getElementById('sum-price').textContent = money(c.price);
+    document.getElementById('pay-amount').textContent = money(c.price);
+    document.getElementById('form-error').hidden = true;
+    document.getElementById('checkout').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  document.querySelectorAll('#cert-filters .chip').forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      certFilter = chip.getAttribute('data-filter');
+      document.querySelectorAll('#cert-filters .chip').forEach(function (c) {
+        const active = c === chip;
+        c.classList.toggle('chip--active', active);
+        c.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      renderCerts();
+    });
+  });
+
+  document.getElementById('checkout-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const error = document.getElementById('form-error');
+    const owner = document.getElementById('f-owner').value.trim();
+    const email = document.getElementById('f-email').value.trim();
+    const phone = document.getElementById('f-phone').value.trim();
+    const consent = document.getElementById('f-consent').checked;
+    if (!selected || !owner || !email || !phone || !consent) {
+      error.hidden = false;
+      error.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    error.hidden = true;
+    document.getElementById('checkout-box').hidden = true;
+    document.getElementById('success-panel').hidden = false;
+    document.getElementById('sum-email').textContent = email;
+    document.getElementById('success-panel').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  document.getElementById('pay-reset').addEventListener('click', function () {
+    document.getElementById('success-panel').hidden = true;
+    document.getElementById('checkout-box').hidden = false;
+    document.getElementById('checkout').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  renderCerts();
+
+  const langMenu = document.getElementById('lang-menu');
+  const langTrigger = document.getElementById('lang-trigger');
+  const langPopover = document.getElementById('lang-popover');
+  const langCurrent = document.getElementById('lang-current');
+
+  function closeLangMenu() {
+    if (!langPopover) return;
+    langPopover.hidden = true;
+    langTrigger.setAttribute('aria-expanded', 'false');
+  }
+
+  function openLangMenu(focusItem) {
+    if (!langPopover) return;
+    langPopover.hidden = false;
+    langTrigger.setAttribute('aria-expanded', 'true');
+    if (focusItem) {
+      const target = langPopover.querySelector('.lang-option.active') || langPopover.querySelector('.lang-option');
+      if (target) target.focus();
+    }
+  }
+
+  window.updateLangTrigger = function () {
+    if (!langCurrent || !langPopover) return;
+    const active = langPopover.querySelector('.lang-option.active');
+    const code = active ? active.getAttribute('data-lang') : 'ru';
+    langCurrent.textContent = code === 'zh' ? '中文' : code.toUpperCase();
+  };
+
+  if (langMenu && langTrigger && langPopover) {
+    langTrigger.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (langPopover.hidden) openLangMenu(false); else closeLangMenu();
+    });
+
+    langTrigger.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (langPopover.hidden) openLangMenu(true);
+      }
+    });
+
+    langPopover.addEventListener('click', function (e) {
+      if (e.target.closest('.lang-option')) closeLangMenu();
+    });
+
+    langPopover.addEventListener('keydown', function (e) {
+      const items = Array.prototype.slice.call(langPopover.querySelectorAll('.lang-option'));
+      const idx = items.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown') { e.preventDefault(); items[(idx + 1) % items.length].focus(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); items[(idx - 1 + items.length) % items.length].focus(); }
+      else if (e.key === 'Home') { e.preventDefault(); items[0].focus(); }
+      else if (e.key === 'End') { e.preventDefault(); items[items.length - 1].focus(); }
+      else if (e.key === 'Escape') { e.preventDefault(); closeLangMenu(); langTrigger.focus(); }
+      else if (e.key === 'Tab') { closeLangMenu(); }
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!langMenu.contains(e.target)) closeLangMenu();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeLangMenu();
+    });
+
+    window.updateLangTrigger();
+  }
+
+  const siteHeader = document.querySelector('.site-header');
+  const navToggle = document.getElementById('nav-toggle');
+  function closeNav() {
+    if (!siteHeader) return;
+    siteHeader.classList.remove('open');
+    if (navToggle) navToggle.setAttribute('aria-expanded', 'false');
+  }
+  if (siteHeader && navToggle) {
+    navToggle.addEventListener('click', function (e) {
+      e.stopPropagation();
+      const open = siteHeader.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    siteHeader.querySelectorAll('.site-nav a').forEach(function (a) {
+      a.addEventListener('click', closeNav);
+    });
+    document.addEventListener('click', function (e) {
+      if (!siteHeader.contains(e.target)) closeNav();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeNav();
+    });
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 1024) closeNav();
+    });
+  }
+
+  const themeToggle = document.getElementById('theme-toggle');
+  const applyTheme = function (t) { document.documentElement.setAttribute('data-theme', t); try { localStorage.setItem('aeroclub-theme', t); } catch (e) {} };
+  const savedTheme = (function () { try { return localStorage.getItem('aeroclub-theme'); } catch (e) { return null; } })();
+  applyTheme(savedTheme || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  if (themeToggle) { themeToggle.addEventListener('click', function () { applyTheme(document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light'); }); }
+
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealIO = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => { if (entry.isIntersecting) { entry.target.classList.add('in'); revealIO.unobserve(entry.target); } });
+  }, { threshold: 0.12 });
+  revealEls.forEach((el) => revealIO.observe(el));
+</script>
+
+</body>
+</html>

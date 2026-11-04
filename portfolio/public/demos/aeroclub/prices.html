@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@200..800&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+  <title>1 Аэроклуб СПб — Цены на прыжок с парашютом</title>
+  <meta name="description" content="Цены на прыжок с парашютом в СПб: тандем 13 000–13 500 ₽, самостоятельный прыжок, спортивные прыжки, фото и видео, аренда снаряжения и укладка парашютов.">
+  <noscript><style>.reveal{opacity:1!important;transform:none!important;transition:none}</style></noscript>
+  <link rel="stylesheet" href="styles.css?v=10">
+</head>
+<body>
+
+<a class="skip-link" href="#main"><span data-i18n="skip_to_content">Перейти к содержимому</span></a>
+
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="logo">1 Аэроклуб СПб</a>
+    <nav class="site-nav">
+      <a href="index.html#booking"><span data-i18n="nav_jumps">Прыжки с парашютом</span></a>
+      <a href="certificates.html"><span data-i18n="nav_certs">Сертификаты</span></a>
+      <a href="prices.html" aria-current="page"><span data-i18n="nav_prices">Цены</span></a>
+      <a href="index.html#conditions"><span data-i18n="nav_about">О нас</span></a>
+      <a href="#contacts"><span data-i18n="nav_contacts">Контакты</span></a>
+    </nav>
+    <div class="lang-menu" id="lang-menu">
+      <button type="button" class="lang-trigger" id="lang-trigger" aria-haspopup="menu" aria-expanded="false" aria-label="Язык интерфейса">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3a15.3 15.3 0 0 1 4 9 15.3 15.3 0 0 1-4 9 15.3 15.3 0 0 1-4-9 15.3 15.3 0 0 1 4-9z"></path></svg>
+        <span id="lang-current">RU</span>
+        <svg class="lang-trigger__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+      </button>
+      <div class="lang-popover" id="lang-popover" role="menu" aria-labelledby="lang-trigger" hidden>
+        <button type="button" class="lang-option active" role="menuitemradio" aria-checked="true" data-lang="ru"><span>Русский</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg></button>
+        <button type="button" class="lang-option" role="menuitemradio" aria-checked="false" data-lang="en"><span>English</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg></button>
+        <button type="button" class="lang-option" role="menuitemradio" aria-checked="false" data-lang="zh"><span>中文</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg></button>
+      </div>
+    </div>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Переключить тему">
+      <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.2 4.2l1.8 1.8M17.9 17.9l1.8 1.8M19.8 4.2l-1.8 1.8M6.1 17.9l-1.8 1.8"/></svg>
+      <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+    <a href="tel:+78129202748" class="header-phone">8 (812) 920-27-48</a>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Меню" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero hero--plain hero--compact">
+    <img class="hero__bg hero__bg--soft" src="img/photos/aff.jpg" alt="" aria-hidden="true" decoding="async" fetchpriority="high" width="1280" height="853">
+    <div class="container">
+      <span class="hero__badge" data-i18n="prices_hero_badge">Цены</span>
+      <h1><span data-i18n="prices_hero_h1">Цены на прыжок</span> <em data-i18n="prices_hero_h1_em">с парашютом в СПб</em></h1>
+      <p data-i18n="prices_hero_lead">Прозрачные тарифы без скрытых платежей: тандем, самостоятельные и спортивные прыжки, фото и видео, аренда снаряжения и укладка. Прыжки — каждый день, строго по записи.</p>
+      <div class="hero__cta">
+        <a class="btn btn--primary" href="index.html#booking" data-i18n="prices_cta_btn">Записаться на прыжок</a>
+        <a class="btn btn--ghost" href="certificates.html" data-i18n="prices_hero_cta2">Подарочные сертификаты</a>
+      </div>
+    </div>
+    <div class="hero__rail" aria-hidden="true">
+      <span>4000 M</span><span>3000</span><span>2000</span><span>1000</span><span>0</span>
+    </div>
+  </section>
+
+  <nav class="price-nav" aria-label="Разделы цен">
+    <div class="container">
+      <a href="#services" data-i18n="prices_nav_services">Услуги</a>
+      <a href="#weight" data-i18n="prices_nav_weight">Доплата за вес</a>
+      <a href="#media" data-i18n="prices_nav_media">Фото и видео</a>
+      <a href="#rent" data-i18n="prices_nav_rent">Аренда снаряжения</a>
+      <a href="#rigging" data-i18n="prices_nav_rig">Укладка</a>
+    </div>
+  </nav>
+
+  <section id="services" class="section reveal">
+    <div class="container">
+      <div class="section-head">
+        <h2 data-i18n="prices_services_t">Основные услуги</h2>
+        <p data-i18n="prices_services_lead">Стоимость на человека. В тандем входят инструктаж, подвесная система и прыжок с инструктором.</p>
+      </div>
+
+      <div class="price-grid">
+        <article class="price-card price-card--featured">
+          <span class="price-card__label" data-i18n="price_tandem_week_t">Тандем прыжок · Пн–Пт</span>
+          <div class="price-card__price" data-i18n="price_tandem_week_p">13 000 ₽</div>
+          <p data-i18n="price_tandem_week_d">Высота до 4000 м, свободное падение до 55 секунд. Самый популярный формат первого прыжка.</p>
+        </article>
+        <article class="price-card">
+          <span class="price-card__label" data-i18n="price_tandem_weekend_t">Тандем прыжок · Сб–Вс</span>
+          <div class="price-card__price" data-i18n="price_tandem_weekend_p">13 500 ₽</div>
+          <p data-i18n="price_tandem_weekend_d">Выходные и праздничные дни. Доплата за вес — от 80 кг, см. таблицу ниже.</p>
+        </article>
+        <article class="price-card">
+          <span class="price-card__label" data-i18n="price_intro_t">Программа «Знакомство с небом»</span>
+          <div class="price-card__price" data-i18n="price_intro_p">35 100 ₽</div>
+          <p data-i18n="price_intro_d">Полноценная программа подготовки: теория, практика и самостоятельный прыжок с инструктором рядом.</p>
+        </article>
+        <article class="price-card">
+          <span class="price-card__label" data-i18n="price_solo_t">Самостоятельный прыжок</span>
+          <div class="price-card__price" data-i18n="price_solo_p">13 000 ₽</div>
+          <p data-i18n="price_solo_d">С десантным парашютом, после наземной подготовки. Высота — 1000 м.</p>
+        </article>
+        <article class="price-card">
+          <span class="price-card__label" data-i18n="price_sport_t">Спортивные прыжки</span>
+          <div class="price-card__price" data-i18n="price_sport_p">1 400 – 3 500 ₽</div>
+          <p data-i18n="price_sport_d">Для спортсменов с допуском. Цена зависит от высоты и типа прыжка.</p>
+        </article>
+        <article class="price-card">
+          <span class="price-card__label" data-i18n="price_video_t">Фото и видео</span>
+          <div class="price-card__price" data-i18n="price_video_p">2 500 – 7 500 ₽</div>
+          <p data-i18n="price_video_d">Съёмка тандем-мастером или воздушным оператором. Подробности — в разделе ниже.</p>
+        </article>
+      </div>
+
+      <div class="notice notice--inline">
+        <p data-i18n="price_note">Доплата за вес пассажира — от 80 кг: 1 000 ₽ за каждые полные и неполные 10 кг. Точную стоимость подтверждаем при записи.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="weight" class="section section--tinted reveal">
+    <div class="container">
+      <div class="section-head">
+        <h2 data-i18n="prices_weight_t">Доплата за вес</h2>
+        <p data-i18n="prices_weight_lead">Рассчитывается для тандем прыжка при весе пассажира от 80 кг.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="price-table">
+          <thead>
+            <tr>
+              <th scope="col" data-i18n="th_weight">Вес пассажира</th>
+              <th scope="col" data-i18n="th_surcharge">Доплата</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td data-i18n="w_80">80–89 кг</td><td data-i18n="w_80_p">+1 000 ₽</td></tr>
+            <tr><td data-i18n="w_90">90–99 кг</td><td data-i18n="w_90_p">+2 000 ₽</td></tr>
+            <tr><td data-i18n="w_100">100–109 кг</td><td data-i18n="w_100_p">+3 000 ₽</td></tr>
+            <tr><td data-i18n="w_110">110–119 кг</td><td data-i18n="w_110_p">+4 000 ₽</td></tr>
+            <tr><td data-i18n="w_120">120 кг и выше</td><td data-i18n="w_120_p">+5 000 ₽</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note" data-i18n="weight_note">Доплата считается за каждые полные и неполные 10 кг. Максимальный вес и допуск подтверждает инструктор.</p>
+    </div>
+  </section>
+
+  <section id="media" class="section reveal">
+    <div class="container">
+      <div class="section-head">
+        <h2 data-i18n="prices_media_t">Фото и видео</h2>
+        <p data-i18n="prices_media_lead">Два формата съёмки — можно заказать заранее или добавить на аэродроме.</p>
+      </div>
+      <div class="price-grid price-grid--two">
+        <article class="price-card">
+          <span class="price-card__label" data-i18n="media_master_t">Съёмка тандем-мастером</span>
+          <div class="price-card__price" data-i18n="media_master_p">2 500 ₽</div>
+          <p data-i18n="media_master_d">Камера в руке инструктора: крупные планы лица, эмоции и свободное падение. Видео и фото в одном комплекте.</p>
+        </article>
+        <article class="price-card">
+          <span class="price-card__label" data-i18n="media_operator_t">Воздушный оператор</span>
+          <div class="price-card__price" data-i18n="media_operator_p">7 500 ₽</div>
+          <p data-i18n="media_operator_d">Оператор летит рядом: кадры со стороны, самолёт, раскрытие купола и приземление. Максимально кинематографично.</p>
+        </article>
+      </div>
+      <p class="table-note" data-i18n="media_note">Комплект «тандем-мастер + воздушный оператор» — от 10 000 ₽. Готовое видео приходит на email в течение 3–5 дней.</p>
+    </div>
+  </section>
+
+  <section id="rent" class="section section--tinted reveal">
+    <div class="container">
+      <div class="section-head">
+        <h2 data-i18n="prices_rent_t">Аренда снаряжения</h2>
+        <p data-i18n="prices_rent_lead">Для самостоятельных прыжков и спортсменов. Цены за день, если не указано иное.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="price-table">
+          <thead>
+            <tr>
+              <th scope="col" data-i18n="th_item">Позиция</th>
+              <th scope="col" data-i18n="th_price">Цена</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td data-i18n="rent_1">Комбинезон (за день)</td><td data-i18n="rent_1_p">400 ₽</td></tr>
+            <tr><td data-i18n="rent_2">Шлем (за день)</td><td data-i18n="rent_2_p">200 ₽</td></tr>
+            <tr><td data-i18n="rent_3">Очки (за день)</td><td data-i18n="rent_3_p">100 ₽</td></tr>
+            <tr><td data-i18n="rent_4">Пояс (за день)</td><td data-i18n="rent_4_p">100 ₽</td></tr>
+            <tr><td data-i18n="rent_5">Перчатки (за день)</td><td data-i18n="rent_5_p">200 ₽</td></tr>
+            <tr><td data-i18n="rent_6">Высотомер (за день)</td><td data-i18n="rent_6_p">400 ₽</td></tr>
+            <tr><td data-i18n="rent_7">Парашютная система «Мираж»</td><td data-i18n="rent_7_p">1 050 ₽</td></tr>
+            <tr><td data-i18n="rent_8">Wingsuit (каждый прыжок)</td><td data-i18n="rent_8_p">300 ₽</td></tr>
+            <tr><td data-i18n="rent_9">Wingsuit (за день)</td><td data-i18n="rent_9_p">1 200 ₽</td></tr>
+            <tr><td data-i18n="rent_10">Плазменный телевизор (за день)</td><td data-i18n="rent_10_p">300 ₽</td></tr>
+            <tr><td data-i18n="rent_11">Парашютная система (каждый прыжок)</td><td data-i18n="rent_11_p">600 ₽</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="rigging" class="section reveal">
+    <div class="container">
+      <div class="section-head">
+        <h2 data-i18n="prices_rig_t">Риггерские услуги — укладка</h2>
+        <p data-i18n="prices_rig_lead">Укладка парашютных систем сертифицированным риггером клуба.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="price-table">
+          <thead>
+            <tr>
+              <th scope="col" data-i18n="th_service">Услуга</th>
+              <th scope="col" data-i18n="th_price">Цена</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td data-i18n="rig_1">Запасной купол</td><td data-i18n="rig_1_p">2 500 ₽</td></tr>
+            <tr><td data-i18n="rig_2">Система «Студент»</td><td data-i18n="rig_2_p">300 ₽</td></tr>
+            <tr><td data-i18n="rig_3">Система «Тандем»</td><td data-i18n="rig_3_p">350 ₽</td></tr>
+            <tr><td data-i18n="rig_4">Укладка системы до 190 футов</td><td data-i18n="rig_4_p">250 ₽</td></tr>
+            <tr><td data-i18n="rig_5">200 футов и выше</td><td data-i18n="rig_5_p">300 ₽</td></tr>
+            <tr><td data-i18n="rig_6">Спасательная система</td><td data-i18n="rig_6_p">3 500 ₽</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tinted reveal">
+    <div class="container">
+      <div class="cta-panel">
+        <div>
+          <h2 data-i18n="prices_final_t">Остались вопросы?</h2>
+          <p data-i18n="prices_final_p">Подскажем по погоде, весу, аэродрому и свободным датам. Или оформите подарочный сертификат — получатель выберет дату сам.</p>
+        </div>
+        <div class="cta-panel__actions">
+          <a class="btn btn--primary" href="index.html#booking" data-i18n="prices_cta_btn">Записаться на прыжок</a>
+          <a class="btn btn--ghost" href="certificates.html" data-i18n="prices_hero_cta2">Подарочные сертификаты</a>
+          <a class="cta-panel__phone" href="tel:+78129202748">8 (812) 920-27-48</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="contacts">
+  <div class="container">
+    <div data-i18n="footer_copy">© 2026 1 Аэроклуб СПб</div>
+    <div><span data-i18n="footer_tag">Тандем прыжки в СПб</span> — <strong data-i18n="footer_slogan">Прыгайте с лучшими!</strong></div>
+    <div><a href="tel:+78129202748">8 (812) 920-27-48</a> · <a href="mailto:1aeroclubspb@mail.ru">1aeroclubspb@mail.ru</a></div>
+    <div class="site-footer__credits">
+      Фото:
+      <a href="https://commons.wikimedia.org/wiki/File:AFF_Level_1_-_Skydive_Langar.jpg" rel="noopener" target="_blank">Tony Danbury</a> —
+      <a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener" target="_blank">CC BY 2.0</a>,
+      <a href="https://commons.wikimedia.org/wiki/File:Parachuting_at_the_Lublin-Radawiec_airfield,_2022_03.jpg" rel="noopener" target="_blank">Jakub Hałun</a> (public domain),
+      <a href="https://commons.wikimedia.org/wiki/File:Group_of_Skydivers_in_Freefall_Formation_at_Sunset.jpg" rel="noopener" target="_blank">Rstpch</a>,
+      <a href="https://commons.wikimedia.org/wiki/File:Parachute_Landing_at_Sunset_Over_Open_Field.jpg" rel="noopener" target="_blank">Rstpch</a> и
+      <a href="https://commons.wikimedia.org/wiki/File:Parachuting_sport.jpg" rel="noopener" target="_blank">Irhanz</a> —
+      <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener" target="_blank">CC BY-SA 4.0</a>. Wikimedia Commons.
+    </div>
+  </div>
+</footer>
+
+<script src="i18n.js?v=10"></script>
+<script>
+  const langMenu = document.getElementById('lang-menu');
+  const langTrigger = document.getElementById('lang-trigger');
+  const langPopover = document.getElementById('lang-popover');
+  const langCurrent = document.getElementById('lang-current');
+
+  function closeLangMenu() {
+    if (!langPopover) return;
+    langPopover.hidden = true;
+    langTrigger.setAttribute('aria-expanded', 'false');
+  }
+
+  function openLangMenu(focusItem) {
+    if (!langPopover) return;
+    langPopover.hidden = false;
+    langTrigger.setAttribute('aria-expanded', 'true');
+    if (focusItem) {
+      const target = langPopover.querySelector('.lang-option.active') || langPopover.querySelector('.lang-option');
+      if (target) target.focus();
+    }
+  }
+
+  window.updateLangTrigger = function () {
+    if (!langCurrent || !langPopover) return;
+    const active = langPopover.querySelector('.lang-option.active');
+    const code = active ? active.getAttribute('data-lang') : 'ru';
+    langCurrent.textContent = code === 'zh' ? '中文' : code.toUpperCase();
+  };
+
+  if (langMenu && langTrigger && langPopover) {
+    langTrigger.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (langPopover.hidden) openLangMenu(false); else closeLangMenu();
+    });
+
+    langTrigger.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (langPopover.hidden) openLangMenu(true);
+      }
+    });
+
+    langPopover.addEventListener('click', function (e) {
+      if (e.target.closest('.lang-option')) closeLangMenu();
+    });
+
+    langPopover.addEventListener('keydown', function (e) {
+      const items = Array.prototype.slice.call(langPopover.querySelectorAll('.lang-option'));
+      const idx = items.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown') { e.preventDefault(); items[(idx + 1) % items.length].focus(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); items[(idx - 1 + items.length) % items.length].focus(); }
+      else if (e.key === 'Home') { e.preventDefault(); items[0].focus(); }
+      else if (e.key === 'End') { e.preventDefault(); items[items.length - 1].focus(); }
+      else if (e.key === 'Escape') { e.preventDefault(); closeLangMenu(); langTrigger.focus(); }
+      else if (e.key === 'Tab') { closeLangMenu(); }
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!langMenu.contains(e.target)) closeLangMenu();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeLangMenu();
+    });
+
+    window.updateLangTrigger();
+  }
+
+  const siteHeader = document.querySelector('.site-header');
+  const navToggle = document.getElementById('nav-toggle');
+  function closeNav() {
+    if (!siteHeader) return;
+    siteHeader.classList.remove('open');
+    if (navToggle) navToggle.setAttribute('aria-expanded', 'false');
+  }
+  if (siteHeader && navToggle) {
+    navToggle.addEventListener('click', function (e) {
+      e.stopPropagation();
+      const open = siteHeader.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    siteHeader.querySelectorAll('.site-nav a').forEach(function (a) {
+      a.addEventListener('click', closeNav);
+    });
+    document.addEventListener('click', function (e) {
+      if (!siteHeader.contains(e.target)) closeNav();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeNav();
+    });
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 1024) closeNav();
+    });
+  }
+
+  const themeToggle = document.getElementById('theme-toggle');
+  const applyTheme = function (t) { document.documentElement.setAttribute('data-theme', t); try { localStorage.setItem('aeroclub-theme', t); } catch (e) {} };
+  const savedTheme = (function () { try { return localStorage.getItem('aeroclub-theme'); } catch (e) { return null; } })();
+  applyTheme(savedTheme || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  if (themeToggle) { themeToggle.addEventListener('click', function () { applyTheme(document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light'); }); }
+
+  /* Scrollspy for the sticky price navigation */
+  const priceLinks = Array.prototype.slice.call(document.querySelectorAll('.price-nav a'));
+  const priceSections = priceLinks.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  if ('IntersectionObserver' in window && priceSections.every(Boolean)) {
+    const spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        priceLinks.forEach(function (a) {
+          const on = a.getAttribute('href') === '#' + entry.target.id;
+          a.classList.toggle('is-active', on);
+          if (on) a.setAttribute('aria-current', 'true');
+          else a.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '-42% 0px -52% 0px', threshold: 0 });
+    priceSections.forEach(function (section) { spy.observe(section); });
+  }
+
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealIO = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => { if (entry.isIntersecting) { entry.target.classList.add('in'); revealIO.unobserve(entry.target); } });
+  }, { threshold: 0.12 });
+  revealEls.forEach((el) => revealIO.observe(el));
+</script>
+
+</body>
+</html>

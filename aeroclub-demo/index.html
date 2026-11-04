@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@200..800&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+  <title>1 Аэроклуб СПб — Прыжок с парашютом в тандеме</title>
+  <noscript><style>.reveal{opacity:1!important;transform:none!important;transition:none}</style></noscript>
+  <link rel="stylesheet" href="styles.css?v=16">
+</head>
+<body>
+
+<a class="skip-link" href="#main"><span data-i18n="skip_to_content">Перейти к содержимому</span></a>
+
+<header class="site-header">
+  <div class="container">
+    <a href="index.html" class="logo">1 Аэроклуб СПб</a>
+    <nav class="site-nav">
+      <a href="#booking"><span data-i18n="nav_jumps">Прыжки с парашютом</span></a>
+      <a href="certificates.html"><span data-i18n="nav_certs">Сертификаты</span></a>
+      <a href="prices.html"><span data-i18n="nav_prices">Цены</span></a>
+      <a href="#conditions"><span data-i18n="nav_about">О нас</span></a>
+      <a href="#contacts"><span data-i18n="nav_contacts">Контакты</span></a>
+    </nav>
+    <div class="lang-menu" id="lang-menu">
+      <button type="button" class="lang-trigger" id="lang-trigger" aria-haspopup="menu" aria-expanded="false" aria-label="Язык интерфейса">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18"></path><path d="M12 3a15.3 15.3 0 0 1 4 9 15.3 15.3 0 0 1-4 9 15.3 15.3 0 0 1-4-9 15.3 15.3 0 0 1 4-9z"></path></svg>
+        <span id="lang-current">RU</span>
+        <svg class="lang-trigger__chevron" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+      </button>
+      <div class="lang-popover" id="lang-popover" role="menu" aria-labelledby="lang-trigger" hidden>
+        <button type="button" class="lang-option active" role="menuitemradio" aria-checked="true" data-lang="ru"><span>Русский</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg></button>
+        <button type="button" class="lang-option" role="menuitemradio" aria-checked="false" data-lang="en"><span>English</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg></button>
+        <button type="button" class="lang-option" role="menuitemradio" aria-checked="false" data-lang="zh"><span>中文</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg></button>
+      </div>
+    </div>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Переключить тему">
+      <svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.2 4.2l1.8 1.8M17.9 17.9l1.8 1.8M19.8 4.2l-1.8 1.8M6.1 17.9l-1.8 1.8"/></svg>
+      <svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+    <a href="tel:+78129202748" class="header-phone">8 (812) 920-27-48</a>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Меню" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <video class="hero__bg" autoplay muted loop playsinline preload="metadata" poster="img/photos/hero.jpg" aria-hidden="true">
+      <source src="https://1aeroclubspb.ru/video1.webm" type="video/webm" />
+    </video>
+    <div class="hero__scrim"></div>
+    <div class="container">
+      <span class="hero__badge" data-i18n="hero_badge">Тандем прыжки в Санкт-Петербурге</span>
+      <h1><span class="hero-line" data-i18n="hero_h1_pre">Прыжок с парашютом в тандеме</span> <span class="hero-line hero-line--cropped" data-i18n="hero_h1_em">с высоты 4000 метров</span></h1>
+      <p data-i18n="hero_lead">Свободное падение с 4000 м с сертифицированным инструктором. Тандем прыжки каждый день — строго по записи.</p>
+      <div class="hero__cta">
+        <a class="btn btn--primary" href="#booking" data-i18n="hero_cta_book">Записаться на прыжок</a>
+        <a class="btn btn--ghost" href="certificates.html" data-i18n="hero_cta_cert">Купить сертификат</a>
+      </div>
+      <div class="hero__meta"><strong data-i18n="hero_meta_a">Аэродромы:</strong> <span data-i18n="hero_meta_b">Куммолово · Щеглово · Никольское — прыжки проходят на любой из трёх площадок.</span></div>
+      <div class="hero__stats">
+        <div><strong data-i18n="hero_stat_1_v">10 000+</strong><span data-i18n="hero_stat_1_u">прыжков совершено</span></div>
+        <div><strong data-i18n="hero_stat_2_v">15+</strong><span data-i18n="hero_stat_2_u">лет опыта инструкторов</span></div>
+        <div><strong data-i18n="hero_stat_3_v">3</strong><span data-i18n="hero_stat_3_u">аэродрома в СПб</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="booking" class="section reveal">
+    <div class="container">
+      <div class="section-head">
+        <h2 data-i18n="booking_title">Записаться на прыжок в тандеме</h2>
+        <p data-i18n="booking_lead">Выберите аэродром и удобную дату — остальные этапы организует клуб: подтверждение, инструктаж, вылет под контролем инструктора.</p>
+      </div>
+
+      <div class="booking" id="booking-widget">
+        <div class="booking__grid">
+          <div class="field" role="group" aria-labelledby="airfield-label">
+            <div class="field__label" id="airfield-label" data-i18n="booking_field_airfield">Аэродром</div>
+            <div class="chips" id="chips-airfield">
+              <button type="button" class="chip chip--active" data-value="Куммолово" aria-pressed="true">Куммолово</button>
+              <button type="button" class="chip" data-value="Щеглово" aria-pressed="false">Щеглово</button>
+              <button type="button" class="chip" data-value="Никольское" aria-pressed="false">Никольское</button>
+              <button type="button" class="chip" data-value="" aria-pressed="false">Не выбрано — на усмотрение клуба</button>
+            </div>
+          </div>
+          <div class="field">
+            <label id="date-label" data-i18n="booking_field_date">Дата прыжка</label>
+            <div class="datepicker" id="datepicker">
+              <button type="button" class="datepicker__trigger" id="date-trigger" data-empty="true" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="date-label">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1"></rect><path d="M8 3v4M16 3v4M3 11h18"></path></svg>
+                <span class="datepicker__value" id="date-value" data-i18n="date_placeholder">Выберите дату</span>
+              </button>
+              <div class="datepicker__popover" id="date-popover" role="dialog" aria-modal="false" aria-label="Календарь" hidden>
+                <div class="datepicker__head">
+                  <button type="button" class="datepicker__nav" id="date-prev" aria-label="Предыдущий месяц">‹</button>
+                  <div class="datepicker__month" id="date-month" aria-live="polite"></div>
+                  <button type="button" class="datepicker__nav" id="date-next" aria-label="Следующий месяц">›</button>
+                </div>
+                <div class="datepicker__weekdays" id="date-weekdays" aria-hidden="true"></div>
+                <div class="datepicker__grid" id="date-grid" role="grid"></div>
+                <div class="datepicker__presets">
+                  <button type="button" class="datepicker__preset" data-preset="today" data-i18n="date_today">Сегодня</button>
+                  <button type="button" class="datepicker__preset" data-preset="tomorrow" data-i18n="date_tomorrow">Завтра</button>
+                  <button type="button" class="datepicker__preset" data-preset="weekend" data-i18n="date_weekend">Ближайшие выходные</button>
+                </div>
+              </div>
+              <input type="hidden" id="field-date" value="">
+            </div>
+          </div>
+        </div>
+        <div class="field field--spaced">
+          <label for="field-weight" data-i18n="booking_field_weight">Ваш вес, кг (необязательно)</label>
+          <input type="number" id="field-weight" min="0" max="200" step="1" inputmode="numeric" placeholder="Например, 75">
+        </div>
+        <div class="booking__result" id="booking-result" role="group" aria-live="polite">
+          <div class="price-row"><span data-i18n="price_jump">Тандем прыжок</span><span id="price-base">13 000 ₽</span></div>
+          <div class="price-row"><span data-i18n="price_surcharge">Доплата за вес</span><span id="price-surcharge">0 ₽</span></div>
+          <div class="price-row price-row--total"><span data-i18n="price_total">Итого</span><span id="price-total">13 000 ₽</span></div>
+        </div>
+        <button class="btn btn--primary btn--block booking__submit" id="booking-submit" type="button" data-i18n="booking_submit">Перейти к оплате</button>
+        <div class="booking-success" id="booking-success" role="status" hidden>
+          <div class="success__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 6"/></svg></div>
+          <h3 id="booking-success-t" tabindex="-1" data-i18n="booking_success_t">Заявка получена!</h3>
+          <p data-i18n="booking_success_p">Мы свяжемся с вами для подтверждения даты. После подтверждения вам на почту и в Telegram придёт детали прыжка: аэродром, время и инструктаж.</p>
+          <a class="btn btn--dark" href="certificates.html#checkout">К покупке сертификата</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tinted reveal">
+    <div class="container">
+      <div class="section-head">
+        <h2 data-i18n="steps_title">Как проходит прыжок в тандеме</h2>
+        <p data-i18n="steps_lead">Пять понятных шагов — от выбора даты до приземления.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step__num">1</div>
+          <h3 data-i18n="step1_t">Запись и приезд</h3>
+          <p data-i18n="step1_p">Выбираете аэродром и дату (онлайн или по телефону). В день прыжка приезжаете на аэродром — Куммолово, Щеглово или Никольское.</p>
+        </div>
+        <div class="step">
+          <div class="step__num">2</div>
+          <h3 data-i18n="step2_t">Оформление и инструктаж</h3>
+          <p data-i18n="step2_p">Медосмотр, оформление документов, знакомство с инструктором. Он расскажет об этапах и поможет одеть подвесную систему.</p>
+        </div>
+        <div class="step">
+          <div class="step__num">3</div>
+          <h3 data-i18n="step3_t">Свободное падение</h3>
+          <p data-i18n="step3_p">Вылет на высоту до 4000 м, выход из самолёта, падение до 55 сек со скоростью до 200 км/ч. Привязка — четырьмя карабинами.</p>
+        </div>
+        <div class="step">
+          <div class="step__num">4</div>
+          <h3 data-i18n="step4_t">Парашют и приземление</h3>
+          <p data-i18n="step4_p">Инструктор раскрывает купол, при желании передаёт управление. Снижение 4–7 минут. Приземление — мягко, на ноги инструктора.</p>
+        </div>
+        <div class="step">
+          <div class="step__num">5</div>
+          <h3 data-i18n="step5_t">Видео и фото</h3>
+          <p data-i18n="step5_p">Видеосъёмка и фотографии можно заказать заранее — подробности в разделе «Цены».</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="photo-strip reveal" aria-label="Прыжки с парашютом — фотографии">
+    <figure class="photo-strip__item">
+      <img src="img/photos/freefall.jpg" alt="Группа парашютистов в свободном падении на закате" decoding="async" width="1280" height="1363">
+      <figcaption data-i18n="photo_cap_freefall">Свободное падение</figcaption>
+    </figure>
+    <figure class="photo-strip__item">
+      <img src="img/photos/landing.jpg" alt="Парашютист заходит на приземление над полем на закате" decoding="async" width="1280" height="1490">
+      <figcaption data-i18n="photo_cap_landing">Приземление на аэродроме</figcaption>
+    </figure>
+    <figure class="photo-strip__item">
+      <img src="img/photos/canopy.jpg" alt="Парашютисты под куполами в небе" decoding="async" width="1200" height="769">
+      <figcaption data-i18n="photo_cap_canopy">Купол над облаками</figcaption>
+    </figure>
+  </section>
+
+  <section id="conditions" class="section reveal">
+    <div class="container">
+      <div class="section-head">
+        <h2 data-i18n="cond_title">Прозрачные условия</h2>
+        <p data-i18n="cond_lead">Всё, что важно знать о тандем прыжке и стоимости — до покупки.</p>
+      </div>
+      <div class="conditions">
+        <div class="condition">
+          <h3 data-i18n="cond1_t">Стоимость</h3>
+          <p data-i18n="cond1_p">Тандем прыжок: 13 000 ₽ (Пн–Пт) или 13 500 ₽ (Сб–Вс). Доплата за вес пассажира от 80 кг — 1000 ₽ за каждые полные и неполные 10 кг.</p>
+        </div>
+        <div class="condition">
+          <h3 data-i18n="cond2_t">Что входит</h3>
+          <p data-i18n="cond2_p">Инструктаж, практика приземления, прыжок в тандеме. Видеосъёмка — опционально, см. раздел «Цены».</p>
+        </div>
+        <div class="condition">
+          <h3 data-i18n="cond3_t">Высота и длительность</h3>
+          <p data-i18n="cond3_p">Высота до 4000 м, снижение 4–7 минут. Приземление — мягко, на ноги инструктора: самый безопасный вариант для новичка.</p>
+        </div>
+        <div class="condition">
+          <h3 data-i18n="cond4_t">Срок действия</h3>
+          <p data-i18n="cond4_p">Для сертификатов срок фиксируется (от 6 месяцев до 1 года). Акции «ЛЕТО» и «ОСЕНЬ» — срок действия до указанных дат.</p>
+        </div>
+        <div class="condition">
+          <h3 data-i18n="cond5_t">Условия прыжка</h3>
+          <p data-i18n="cond5_p">Только в световой день с восхода до заката. Прыжки не проводятся при нелетных условиях: сильный ветер, дождь, гроза, туман. Возможны закрытия аэродрома из-за ремонта ВПП.</p>
+        </div>
+        <div class="condition">
+          <h3 data-i18n="cond6_t">Возврат</h3>
+          <p data-i18n="cond6_p">Возврат возможен в течение 2 недель с момента приобретения при отмене до даты прыжка.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ghost-band" aria-hidden="true">
+    <div class="ghost-marquee">
+      <div class="ghost-track">
+        <div class="ghost-group">
+          <span class="ghost-item">4000 М</span>
+          <span class="ghost-item">55 СЕК</span>
+          <span class="ghost-item">10 000+</span>
+          <span class="ghost-item">НЕБО</span>
+        </div>
+        <div class="ghost-group">
+          <span class="ghost-item">4000 М</span>
+          <span class="ghost-item">55 СЕК</span>
+          <span class="ghost-item">10 000+</span>
+          <span class="ghost-item">НЕБО</span>
+        </div>
+        <div class="ghost-group">
+          <span class="ghost-item">4000 М</span>
+          <span class="ghost-item">55 СЕК</span>
+          <span class="ghost-item">10 000+</span>
+          <span class="ghost-item">НЕБО</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="certificates" class="section section--tinted reveal">
+    <div class="container">
+      <div class="section-head">
+        <h2 data-i18n="certs_title">Подарочный сертификат</h2>
+        <p data-i18n="certs_lead">Оригинальный подарок — сертификат на прыжок с парашютом в тандеме. Онлайн-оплата на сайте.</p>
+      </div>
+      <div class="certs-grid">
+        <div class="cert-card">
+          <div class="cert-card__media cert-card__media--img">
+            <img src="img/photos/aff.jpg" alt="" decoding="async" width="1280" height="853">
+            <span class="cert-card__badge">САМОДЕЯТОЧНЫЙ ПРЫЖОК</span>
+          </div>
+          <div class="cert-card__body">
+            <h3 data-i18n="cert_13_t">Самостоятельный прыжок с высоты 1000 м</h3>
+            <p data-i18n="cert_13_p">Акция «ОСЕНЬ». Срок действия до 01.05.2027. Аэродром: Куммолово, Извара.</p>
+            <div class="cert-card__price" data-i18n="cert_13_price">9 900 ₽</div>
+          </div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-card__media cert-card__media--img">
+            <img src="img/photos/canopy.jpg" alt="" decoding="async" width="1200" height="769">
+            <span class="cert-card__badge">#ЯПТИЧКА</span>
+          </div>
+          <div class="cert-card__body">
+            <h3 data-i18n="cert_62_t">#ЯПтичка. Высота до 4000 метров</h3>
+            <p data-i18n="cert_62_p">Возраст от 8 до 16 лет. Срок действия 6 месяцев. Аэродромы: Куммолово, Щеглово, Никольское.</p>
+            <div class="cert-card__price" data-i18n="cert_62_price">9 400 ₽</div>
+          </div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-card__media cert-card__media--img">
+            <img src="img/photos/hero.jpg" alt="" decoding="async" width="1920" height="1446">
+            <span class="cert-card__badge">ТАНДЕМ · ЛЕТО</span>
+          </div>
+          <div class="cert-card__body">
+            <h3 data-i18n="cert_63_t">Акция «ЛЕТО» — тандем прыжок с инструктором</h3>
+            <p data-i18n="cert_63_p">Свободное падение 35–50 секунд, 4–7 минут под куполом. Срок действия до 01.09.2027.</p>
+            <div class="cert-card__price" data-i18n="cert_63_price">14 800 ₽</div>
+          </div>
+        </div>
+      </div>
+      <div class="section-cta">
+        <a class="btn btn--dark" href="certificates.html" data-i18n="certs_all_btn">Все сертификаты и покупка</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="contacts">
+  <div class="container">
+    <div data-i18n="footer_copy">© 2026 1 Аэроклуб СПб</div>
+    <div>Тандем прыжки в СПб — <strong>Прыгайте с лучшими!</strong></div>
+    <div><a href="tel:+78129202748">8 (812) 920-27-48</a> · <a href="mailto:1aeroclubspb@mail.ru">1aeroclubspb@mail.ru</a></div>
+    <div class="site-footer__credits">
+      Фото:
+      <a href="https://commons.wikimedia.org/wiki/File:Parachuting_at_the_Lublin-Radawiec_airfield,_2022_03.jpg" rel="noopener" target="_blank">Jakub Hałun</a> (public domain),
+      <a href="https://commons.wikimedia.org/wiki/File:Group_of_Skydivers_in_Freefall_Formation_at_Sunset.jpg" rel="noopener" target="_blank">Rstpch</a>,
+      <a href="https://commons.wikimedia.org/wiki/File:Parachute_Landing_at_Sunset_Over_Open_Field.jpg" rel="noopener" target="_blank">Rstpch</a> и
+      <a href="https://commons.wikimedia.org/wiki/File:Parachuting_sport.jpg" rel="noopener" target="_blank">Irhanz</a> —
+      <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener" target="_blank">CC BY-SA 4.0</a>,
+      <a href="https://commons.wikimedia.org/wiki/File:AFF_Level_1_-_Skydive_Langar.jpg" rel="noopener" target="_blank">Tony Danbury</a> —
+      <a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener" target="_blank">CC BY 2.0</a>. Wikimedia Commons.
+    </div>
+  </div>
+</footer>
+
+<script src="i18n.js?v=16"></script>
+<script>
+  const DATE_I18N = {
+    ru: {
+      monthsNom: ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'],
+      monthsGen: ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'],
+      weekdays: ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс']
+    },
+    en: {
+      monthsNom: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+      monthsGen: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+      weekdays: ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su']
+    },
+    zh: {
+      monthsNom: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'],
+      monthsGen: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'],
+      weekdays: ['一', '二', '三', '四', '五', '六', '日']
+    }
+  };
+
+  const dateInput = document.getElementById('field-date');
+  const dp = document.getElementById('datepicker');
+  const dpTrigger = document.getElementById('date-trigger');
+  const dpPopover = document.getElementById('date-popover');
+  const dpGrid = document.getElementById('date-grid');
+  const dpWeekdays = document.getElementById('date-weekdays');
+  const dpMonth = document.getElementById('date-month');
+  const dpValue = document.getElementById('date-value');
+  const dpPrev = document.getElementById('date-prev');
+  const dpNext = document.getElementById('date-next');
+
+  const dpToday = (function () { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); })();
+  let dpView = new Date(dpToday.getFullYear(), dpToday.getMonth(), 1);
+  let dpSelected = null;
+
+  function dpLang() { return (typeof LANG !== 'undefined' && DATE_I18N[LANG]) ? LANG : 'ru'; }
+  function dpDict() { return DATE_I18N[dpLang()]; }
+  function isoDate(d) {
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function parseISO(iso) {
+    const p = iso.split('-').map(Number);
+    return new Date(p[0], p[1] - 1, p[2]);
+  }
+  function formatValue(d) {
+    const lang = dpLang();
+    const dict = dpDict();
+    if (lang === 'zh') return d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日';
+    if (lang === 'en') return dict.monthsNom[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear();
+    return d.getDate() + ' ' + dict.monthsGen[d.getMonth()] + ' ' + d.getFullYear();
+  }
+
+  function renderDatePicker() {
+    const dict = dpDict();
+    dpMonth.textContent = dpLang() === 'zh'
+      ? dpView.getFullYear() + '年' + (dpView.getMonth() + 1) + '月'
+      : dict.monthsNom[dpView.getMonth()] + ' ' + dpView.getFullYear();
+
+    dpWeekdays.innerHTML = '';
+    dict.weekdays.forEach(function (w) {
+      const cell = document.createElement('span');
+      cell.textContent = w;
+      dpWeekdays.appendChild(cell);
+    });
+
+    dpGrid.innerHTML = '';
+    const year = dpView.getFullYear();
+    const month = dpView.getMonth();
+    const lead = (new Date(year, month, 1).getDay() + 6) % 7;
+    const days = new Date(year, month + 1, 0).getDate();
+
+    for (let i = 0; i < lead; i++) {
+      const blank = document.createElement('span');
+      blank.className = 'datepicker__day';
+      blank.setAttribute('aria-hidden', 'true');
+      dpGrid.appendChild(blank);
+    }
+
+    let roving = null;
+    for (let day = 1; day <= days; day++) {
+      const d = new Date(year, month, day);
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'datepicker__day';
+      btn.textContent = day;
+      btn.dataset.date = isoDate(d);
+      btn.setAttribute('aria-label', day + ' ' + dict.monthsGen[month] + ' ' + year);
+      btn.tabIndex = -1;
+      if (d.getTime() === dpToday.getTime()) btn.classList.add('datepicker__day--today');
+      if (dpSelected === btn.dataset.date) {
+        btn.classList.add('datepicker__day--selected');
+        btn.setAttribute('aria-pressed', 'true');
+        roving = btn;
+      }
+      if (d < dpToday) btn.disabled = true;
+      btn.addEventListener('click', function () { selectDate(btn.dataset.date); });
+      dpGrid.appendChild(btn);
+    }
+
+    if (!roving) {
+      roving = dpGrid.querySelector('.datepicker__day--today:not(:disabled)') || dpGrid.querySelector('button.datepicker__day:not(:disabled)');
+    }
+    if (roving) roving.tabIndex = 0;
+
+    if (dpSelected) dpValue.textContent = formatValue(parseISO(dpSelected));
+    else dpValue.textContent = (typeof tr === 'function') ? tr('date_placeholder') : 'Выберите дату';
+    dpTrigger.setAttribute('data-empty', dpSelected ? 'false' : 'true');
+  }
+
+  function selectDate(iso) {
+    dpSelected = iso;
+    dateInput.value = iso;
+    renderDatePicker();
+    closeDatePicker();
+    dateInput.dispatchEvent(new Event('change'));
+  }
+
+  function openDatePicker() {
+    if (dpSelected) {
+      const d = parseISO(dpSelected);
+      dpView = new Date(d.getFullYear(), d.getMonth(), 1);
+    }
+    renderDatePicker();
+    dpPopover.hidden = false;
+    dpTrigger.setAttribute('aria-expanded', 'true');
+    const target = dpGrid.querySelector('.datepicker__day[tabindex="0"]');
+    if (target) target.focus({ preventScroll: true });
+  }
+
+  function closeDatePicker() {
+    dpPopover.hidden = true;
+    dpTrigger.setAttribute('aria-expanded', 'false');
+  }
+
+  dpTrigger.addEventListener('click', function () {
+    if (dpPopover.hidden) openDatePicker(); else closeDatePicker();
+  });
+
+  dpPrev.addEventListener('click', function () {
+    const min = new Date(dpToday.getFullYear(), dpToday.getMonth(), 1);
+    if (dpView > min) { dpView.setMonth(dpView.getMonth() - 1); renderDatePicker(); }
+  });
+
+  dpNext.addEventListener('click', function () {
+    dpView.setMonth(dpView.getMonth() + 1);
+    renderDatePicker();
+  });
+
+  document.querySelectorAll('.datepicker__preset').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const preset = btn.getAttribute('data-preset');
+      const d = new Date(dpToday);
+      if (preset === 'tomorrow') d.setDate(d.getDate() + 1);
+      if (preset === 'weekend') d.setDate(d.getDate() + ((6 - d.getDay() + 7) % 7));
+      dpView = new Date(d.getFullYear(), d.getMonth(), 1);
+      selectDate(isoDate(d));
+    });
+  });
+
+  dpGrid.addEventListener('keydown', function (e) {
+    const btns = Array.prototype.slice.call(dpGrid.querySelectorAll('button.datepicker__day'));
+    const idx = btns.indexOf(document.activeElement);
+    if (idx === -1) return;
+    let next = -1;
+    if (e.key === 'ArrowRight') next = idx + 1;
+    else if (e.key === 'ArrowLeft') next = idx - 1;
+    else if (e.key === 'ArrowDown') next = idx + 7;
+    else if (e.key === 'ArrowUp') next = idx - 7;
+    else return;
+    if (next >= 0 && next < btns.length) { e.preventDefault(); btns[next].focus(); }
+  });
+
+  document.addEventListener('click', function (e) {
+    if (!dpPopover.hidden && !dp.contains(e.target)) closeDatePicker();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !dpPopover.hidden) {
+      closeDatePicker();
+      dpTrigger.focus();
+    }
+  });
+
+  window.renderDatePicker = renderDatePicker;
+  renderDatePicker();
+
+  function calcPrice() {
+    const dateVal = document.getElementById('field-date').value;
+    const weight = parseFloat(document.getElementById('field-weight').value) || 0;
+    const base = dateVal ? (new Date(dateVal).getDay() === 0 || new Date(dateVal).getDay() === 6 ? 13500 : 13000) : 13000;
+    let surcharge = 0;
+    if (weight > 0) {
+      if (weight > 120) surcharge = 5000;
+      else if (weight > 110) surcharge = 4000;
+      else if (weight > 100) surcharge = 3000;
+      else if (weight > 90) surcharge = 2000;
+      else if (weight > 80) surcharge = 1000;
+    }
+    document.getElementById('price-base').textContent = money(base);
+    document.getElementById('price-surcharge').textContent = money(surcharge);
+    document.getElementById('price-total').textContent = money(base + surcharge);
+  }
+  window.calcPrice = calcPrice;
+
+  function money(value) {
+    if (LANG === 'en') return value.toLocaleString('en-US') + ' RUB';
+    if (LANG === 'zh') return value.toLocaleString('zh-CN') + ' 元';
+    return value.toLocaleString('ru-RU') + ' ₽';
+  }
+
+  document.getElementById('field-date').addEventListener('change', calcPrice);
+  document.getElementById('field-weight').addEventListener('input', calcPrice);
+  calcPrice();
+
+  document.querySelectorAll('#chips-airfield .chip').forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      document.querySelectorAll('#chips-airfield .chip').forEach(function (c) {
+        const active = c === chip;
+        c.classList.toggle('chip--active', active);
+        c.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+    });
+  });
+
+  document.getElementById('booking-submit').addEventListener('click', function () {
+    document.getElementById('booking-result').hidden = true;
+    this.hidden = true;
+    const panel = document.getElementById('booking-success');
+    panel.hidden = false;
+    const heading = document.getElementById('booking-success-t');
+    if (heading) heading.focus({ preventScroll: true });
+    panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  const langMenu = document.getElementById('lang-menu');
+  const langTrigger = document.getElementById('lang-trigger');
+  const langPopover = document.getElementById('lang-popover');
+  const langCurrent = document.getElementById('lang-current');
+
+  function closeLangMenu() {
+    if (!langPopover) return;
+    langPopover.hidden = true;
+    langTrigger.setAttribute('aria-expanded', 'false');
+  }
+
+  function openLangMenu(focusItem) {
+    if (!langPopover) return;
+    langPopover.hidden = false;
+    langTrigger.setAttribute('aria-expanded', 'true');
+    if (focusItem) {
+      const target = langPopover.querySelector('.lang-option.active') || langPopover.querySelector('.lang-option');
+      if (target) target.focus();
+    }
+  }
+
+  window.updateLangTrigger = function () {
+    if (!langCurrent || !langPopover) return;
+    const active = langPopover.querySelector('.lang-option.active');
+    const code = active ? active.getAttribute('data-lang') : 'ru';
+    langCurrent.textContent = code === 'zh' ? '中文' : code.toUpperCase();
+  };
+
+  if (langMenu && langTrigger && langPopover) {
+    langTrigger.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (langPopover.hidden) openLangMenu(false); else closeLangMenu();
+    });
+
+    langTrigger.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (langPopover.hidden) openLangMenu(true);
+      }
+    });
+
+    langPopover.addEventListener('click', function (e) {
+      if (e.target.closest('.lang-option')) closeLangMenu();
+    });
+
+    langPopover.addEventListener('keydown', function (e) {
+      const items = Array.prototype.slice.call(langPopover.querySelectorAll('.lang-option'));
+      const idx = items.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown') { e.preventDefault(); items[(idx + 1) % items.length].focus(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); items[(idx - 1 + items.length) % items.length].focus(); }
+      else if (e.key === 'Home') { e.preventDefault(); items[0].focus(); }
+      else if (e.key === 'End') { e.preventDefault(); items[items.length - 1].focus(); }
+      else if (e.key === 'Escape') { e.preventDefault(); closeLangMenu(); langTrigger.focus(); }
+      else if (e.key === 'Tab') { closeLangMenu(); }
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!langMenu.contains(e.target)) closeLangMenu();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeLangMenu();
+    });
+
+    window.updateLangTrigger();
+  }
+
+  const siteHeader = document.querySelector('.site-header');
+  const navToggle = document.getElementById('nav-toggle');
+  function closeNav() {
+    if (!siteHeader) return;
+    siteHeader.classList.remove('open');
+    if (navToggle) navToggle.setAttribute('aria-expanded', 'false');
+  }
+  if (siteHeader && navToggle) {
+    navToggle.addEventListener('click', function (e) {
+      e.stopPropagation();
+      const open = siteHeader.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    siteHeader.querySelectorAll('.site-nav a').forEach(function (a) {
+      a.addEventListener('click', closeNav);
+    });
+    document.addEventListener('click', function (e) {
+      if (!siteHeader.contains(e.target)) closeNav();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeNav();
+    });
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 1024) closeNav();
+    });
+  }
+
+  const themeToggle = document.getElementById('theme-toggle');
+  const applyTheme = function (t) { document.documentElement.setAttribute('data-theme', t); try { localStorage.setItem('aeroclub-theme', t); } catch (e) {} };
+  const savedTheme = (function () { try { return localStorage.getItem('aeroclub-theme'); } catch (e) { return null; } })();
+  applyTheme(savedTheme || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  if (themeToggle) { themeToggle.addEventListener('click', function () { applyTheme(document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light'); }); }
+
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealIO = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => { if (entry.isIntersecting) { entry.target.classList.add('in'); revealIO.unobserve(entry.target); } });
+  }, { threshold: 0.12 });
+  revealEls.forEach((el) => revealIO.observe(el));
+</script>
+
+</body>
+</html>

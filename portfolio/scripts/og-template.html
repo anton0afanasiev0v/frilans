@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Unbounded:wght@200;600&family=Onest:wght@300;400&family=JetBrains+Mono:wght@400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      body {
+        width: 1200px;
+        height: 630px;
+        background: #f2efe7;
+        color: #14130f;
+        font-family: "Onest", sans-serif;
+        font-weight: 300;
+        overflow: hidden;
+        position: relative;
+      }
+      .grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(to right, rgba(20, 19, 15, 0.09) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(20, 19, 15, 0.09) 1px, transparent 1px);
+        background-size: 88px 88px;
+        mask-image: linear-gradient(to bottom, black, transparent 85%);
+      }
+      .grain {
+        position: absolute;
+        inset: 0;
+        opacity: 0.05;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+      }
+      .wrap {
+        position: relative;
+        height: 100%;
+        padding: 48px 64px 40px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid rgba(20, 19, 15, 0.18);
+        padding-bottom: 16px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: #5b574c;
+      }
+      .status { display: flex; align-items: center; gap: 8px; }
+      .dot { width: 7px; height: 7px; border-radius: 50%; background: #2f9e6e; }
+      h1 {
+        font-family: "Unbounded", sans-serif;
+        font-weight: 200;
+        font-size: 104px;
+        line-height: 0.9;
+        letter-spacing: -0.045em;
+        text-transform: uppercase;
+        margin-top: 34px;
+      }
+      h1 span { color: #e8451f; }
+      .bottom {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 40px;
+      }
+      .role {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 13px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #5b574c;
+      }
+      .role strong {
+        display: block;
+        margin-top: 10px;
+        font-family: "Onest", sans-serif;
+        font-weight: 300;
+        font-size: 22px;
+        letter-spacing: 0;
+        text-transform: none;
+        color: #14130f;
+      }
+      .years {
+        display: flex;
+        align-items: flex-end;
+        gap: 12px;
+      }
+      .years b {
+        font-family: "Unbounded", sans-serif;
+        font-weight: 200;
+        font-size: 132px;
+        line-height: 0.68;
+        color: transparent;
+        -webkit-text-stroke: 1.5px #14130f;
+      }
+      .years small {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        line-height: 1.6;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #5b574c;
+        max-width: 80px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="grid"></div>
+    <div class="grain"></div>
+    <div class="wrap">
+      <div>
+        <div class="top">
+          <span>Портфолио / 2026</span>
+          <span class="status"><span class="dot"></span>Открыт к проектам</span>
+        </div>
+        <h1>Имя<br />Фамилия<span>.</span></h1>
+      </div>
+      <div class="bottom">
+        <div class="role">
+          Frontend developer
+          <strong>Интерфейсы, которые доводят до действия</strong>
+        </div>
+        <div class="years">
+          <b>06</b>
+          <small>лет опыта в вебе</small>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
