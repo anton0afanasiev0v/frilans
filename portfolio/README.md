@@ -43,7 +43,7 @@ deploy/
 3. `src/app/og-template.html` + `public/og/home.jpg` — обложка для соцсетей.
 4. `public/icon.svg` — фавикон.
 
-Плейсхолдеры сейчас: `Имя Фамилия` / `Your Name`, `hello@your-domain.ru`, `@yourhandle`, `your-domain.ru`. Меняются в одном файле `site.ts` (кроме OG-картинки).
+Данные: `Антон Афанасьев` / `Anton Afanasyev`, `anton0afanasiev0v@gmail.com`, `@O_code_O`, `@anton0afanasiev0v`. Остался плейсхолдер `your-domain.ru` — замените на реальный домен в `site.ts` (и в `deploy/nginx.conf`, OG-картинке).
 
 ## Добавить демо
 

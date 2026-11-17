@@ -2,10 +2,10 @@ import type { Locale } from "@/content/site";
 
 const ru = {
   meta: {
-    title: "Имя Фамилия — фронтенд-разработчик",
+    title: "Антон Афанасьев — разработчик",
     description:
-      "Портфолио фронтенд-разработчика с шестилетним опытом: лендинги, продуктовые интерфейсы и дизайн-системы.",
-    workTitle: "Работы — Имя Фамилия",
+      "Портфолио разработчика с шестилетним опытом: лендинги, продуктовые интерфейсы и дизайн-системы.",
+    workTitle: "Работы — Антон Афанасьев",
     workDescription:
       "Избранные проекты: лендинги, SaaS-интерфейсы и продуктовые сайты.",
   },
@@ -107,10 +107,10 @@ const ru = {
 
 const en: Dictionary = {
   meta: {
-    title: "Your Name — frontend developer",
+    title: "Anton Afanasyev — developer",
     description:
-      "A frontend developer portfolio with six years of experience: landing pages, product interfaces, and design systems.",
-    workTitle: "Work — Your Name",
+      "A developer portfolio with six years of experience: landing pages, product interfaces, and design systems.",
+    workTitle: "Work — Anton Afanasyev",
     workDescription:
       "Selected projects: landing pages, SaaS interfaces, and product sites.",
   },

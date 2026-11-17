@@ -21,12 +21,12 @@ export type Service = {
 
 export const site = {
   name: {
-    ru: "Имя Фамилия",
-    en: "Your Name",
+    ru: "Антон Афанасьев",
+    en: "Anton Afanasyev",
   } satisfies Localized,
   role: {
-    ru: "Фронтенд-разработчик",
-    en: "Frontend developer",
+    ru: "Разработчик",
+    en: "Developer",
   } satisfies Localized,
   experienceYears: 6,
   location: {
@@ -37,11 +37,11 @@ export const site = {
     ru: "Открыт к проектам",
     en: "Open to projects",
   } satisfies Localized,
-  email: "hello@your-domain.ru",
-  telegram: "@yourhandle",
-  telegramUrl: "https://t.me/yourhandle",
-  github: "@yourhandle",
-  githubUrl: "https://github.com/yourhandle",
+  email: "anton0afanasiev0v@gmail.com",
+  telegram: "@O_code_O",
+  telegramUrl: "https://t.me/O_code_O",
+  github: "@anton0afanasiev0v",
+  githubUrl: "https://github.com/anton0afanasiev0v",
   domain: "your-domain.ru",
   heroStatement: {
     ru: "Проектирую и собираю интерфейсы, которые понятно объясняют продукт и доводят до действия.",
@@ -56,8 +56,8 @@ export const site = {
     en: "The problem first, the pixels second",
   } satisfies Localized,
   bio: {
-    ru: "Мне интересны проекты, где интерфейс решает конкретную бизнес-задачу: объяснить сложное, снять страх, сократить путь до заявки. Я работаю на стыке дизайна и фронтенда — сам собираю прототип, проверяю его на людях и довожу до статической сборки, которую не стыдно отдать в продакшен.",
-    en: "I care about projects where the interface solves a concrete business problem: explaining something complex, removing friction, shortening the path to a request. I work between design and frontend — prototyping, testing with people, and shipping a build that is ready for production.",
+    ru: "Мне интересны проекты, где интерфейс решает конкретную бизнес-задачу: объяснить сложное, снять страх, сократить путь до заявки. Я делаю всё сам — от прототипа и дизайна до вёрстки, проверяю на людях и довожу до статической сборки, которую не стыдно отдать в продакшен.",
+    en: "I care about projects where the interface solves a concrete business problem: explaining something complex, removing friction, shortening the path to a request. I do it all myself — from prototype and design to build — testing with people and shipping something ready for production.",
   } satisfies Localized,
   bioSecond: {
     ru: "Без «магии» и тяжёлых зависимостей: семантическая разметка, доступность, аккуратная анимация и скорость, которую видно в Lighthouse.",
