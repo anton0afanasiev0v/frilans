@@ -6,7 +6,7 @@ import { useMemo, useState, type MouseEvent } from "react";
 import { ArrowUpRight } from "lucide-react";
 import type { Demo } from "@/content/demos";
 import type { Locale } from "@/content/site";
-import { casePath, localePath, t } from "@/lib/locale";
+import { asset, casePath, localePath, t } from "@/lib/locale";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 
 export type ArchiveCopy = {
@@ -108,7 +108,7 @@ export function ArchiveList({
           >
             <div className="relative h-16 w-[5.5rem] shrink-0 overflow-hidden border border-line md:hidden">
               <Image
-                src={demo.cover.src}
+                src={asset(demo.cover.src)}
                 alt={t(demo.cover.alt, locale)}
                 fill
                 sizes="88px"
@@ -202,7 +202,7 @@ export function ArchiveList({
         >
           <div className="relative aspect-[4/3] border-b border-line">
             <Image
-              src={activeDemo.cover.src}
+              src={asset(activeDemo.cover.src)}
               alt=""
               fill
               sizes="304px"

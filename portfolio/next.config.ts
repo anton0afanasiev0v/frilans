@@ -3,7 +3,22 @@ import { fileURLToPath } from "node:url";
 import type { NextConfig } from "next";
 
 const projectRoot = dirname(fileURLToPath(import.meta.url));
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
+function resolveBasePath() {
+  const configured = process.env.NEXT_PUBLIC_BASE_PATH;
+  if (configured !== undefined) return configured.replace(/\/+$/, "");
+
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+  if (!siteUrl) return "";
+
+  try {
+    return new URL(siteUrl).pathname.replace(/\/+$/, "");
+  } catch {
+    return "";
+  }
+}
+
+const basePath = resolveBasePath();
 
 const nextConfig: NextConfig = {
   output: "export",

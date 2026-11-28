@@ -1,11 +1,10 @@
 import type { MetadataRoute } from "next";
 import { demos } from "@/content/demos";
-import { site } from "@/content/site";
+import { pageUrl } from "@/lib/site-url";
 
 export const dynamic = "force-static";
 
-const base = `https://${site.domain}`;
-const lastModified = new Date("2026-11-01");
+const lastModified = new Date();
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const pairs: Array<{ ru: string; en: string; priority: number }> = [
@@ -20,14 +19,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return pairs.flatMap((pair) =>
     [pair.ru, pair.en].map((path) => ({
-      url: `${base}${path}`,
+      url: pageUrl(path),
       lastModified,
       changeFrequency: "monthly" as const,
       priority: pair.priority,
       alternates: {
         languages: {
-          ru: `${base}${pair.ru}`,
-          en: `${base}${pair.en}`,
+          ru: pageUrl(pair.ru),
+          en: pageUrl(pair.en),
         },
       },
     })),

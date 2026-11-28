@@ -1,4 +1,4 @@
-# Портфолио-галерея
+# Frilans — портфолио
 
 Персональный сайт-витрина для демо-проектов. Оболочка намеренно сдержанная: бумага, крупная типографика, нумерованный архив. Цвет и характер дают сами демо.
 
@@ -34,16 +34,20 @@ scripts/
 deploy/
   nginx.conf              # пример конфига для VPS
   deploy.sh               # сборка + rsync
+DEPLOY.md                 # Pages, домен, CRM, ограничения
 ```
+
+CI для GitHub Pages лежит в корне репозитория: `.github/workflows/deploy.yml`.
 
 ## Персонализация
 
-1. `src/content/site.ts` — имя, роль, 6 лет опыта, почта, Telegram, GitHub, домен, био, стек.
+1. `src/content/site.ts` — имя, роль, 6 лет опыта, почта, Telegram, GitHub, био, стек.
+   Адрес сайта задаётся не здесь, а через `NEXT_PUBLIC_SITE_URL` / `NEXT_PUBLIC_BASE_PATH` (см. `DEPLOY.md`).
 2. `src/i18n/dictionaries.ts` — тексты интерфейса. Правьте RU-блок и соответствующий EN.
-3. `src/app/og-template.html` + `public/og/home.jpg` — обложка для соцсетей.
+3. `scripts/og-template.html` + `public/og/home.jpg` — обложка для соцсетей.
 4. `public/icon.svg` — фавикон.
 
-Данные: `Антон Афанасьев` / `Anton Afanasyev`, `anton0afanasiev0v@gmail.com`, `@O_code_O`, `@anton0afanasiev0v`. Остался плейсхолдер `your-domain.ru` — замените на реальный домен в `site.ts` (и в `deploy/nginx.conf`, OG-картинке).
+Данные: `Антон Афанасьев` / `Anton Afanasyev`, `anton0afanasiev0v@gmail.com`, `@O_code_O`, `@anton0afanasiev0v`. Адрес сайта задаётся через `NEXT_PUBLIC_SITE_URL` / `NEXT_PUBLIC_BASE_PATH` (см. `DEPLOY.md`); `your-domain.ru` в `site.ts` остаётся только fallback-доменом.
 
 ## Добавить демо
 
@@ -83,6 +87,26 @@ npm run lint
 python3 -m http.server 4173 -d out
 ```
 
+## Деплой на GitHub Pages
+
+Основной способ. Подробности — в `DEPLOY.md`.
+
+1. Settings → Pages → Source: **GitHub Actions**.
+2. Push в `master`.
+
+Workflow сам собирает проект, проверяет экспорт и публикует `out/`.
+Для project page `basePath` равен `/frilans`; после подключения своего домена —
+пустой. Оба значения приходят из `actions/configure-pages`.
+
+Локальная проверка как на Pages:
+
+```bash
+NEXT_PUBLIC_BASE_PATH=/frilans \
+NEXT_PUBLIC_SITE_URL=https://anton0afanasiev0v.github.io/frilans \
+npm run build
+npm run verify
+```
+
 ## Деплой на VPS
 
 ```bash
@@ -97,11 +121,21 @@ sudo nginx -t && sudo systemctl reload nginx
 sudo certbot --nginx -d your-domain.ru -d www.your-domain.ru
 ```
 
-Если сайт живёт в подпапке, задайте `NEXT_PUBLIC_BASE_PATH=/portfolio` при сборке. Все внутренние ссылки и ассеты демо учитывают basePath.
+Если сайт живёт в подпапке, задайте при сборке:
+
+```bash
+NEXT_PUBLIC_BASE_PATH=/frilans \
+NEXT_PUBLIC_SITE_URL=https://your-domain.ru/frilans \
+npm run build
+```
+
+Для сайта в корне домена `NEXT_PUBLIC_BASE_PATH` — пустая строка. Внутренние
+ссылки, `next/image`, canonical, OG и sitemap учитывают basePath.
 
 ## Проверки
 
 - `npm run build` — типы и статическая генерация.
+- `npm run verify` — проверка basePath, canonical, sitemap и обязательных файлов.
 - `npm run lint`.
 - Lighthouse: цель 95+ Performance, 100 Accessibility/SEO.
 - Проверены 1440 / 1024 / 768 / 390, светлая и тёмная темы, RU/EN, reduced motion.

@@ -1,9 +1,9 @@
 import type { MetadataRoute } from "next";
-import { site } from "@/content/site";
+import { siteUrl } from "@/lib/site-url";
 
 export const dynamic = "force-static";
 
-const base = `https://${site.domain}`;
+const base = siteUrl;
 
 export default function robots(): MetadataRoute.Robots {
   return {

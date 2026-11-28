@@ -107,7 +107,7 @@ export function CasePage({ demo, locale }: CasePageProps) {
       <div className="container-edge mt-10 md:mt-14">
         <div className="frame aspect-[16/10] border border-line">
           <Image
-            src={demo.cover.src}
+            src={asset(demo.cover.src)}
             alt={t(demo.cover.alt, locale)}
             fill
             priority
@@ -180,7 +180,7 @@ export function CasePage({ demo, locale }: CasePageProps) {
               <figure>
                 <div className="frame aspect-[16/10] border border-line">
                   <Image
-                    src={item.src}
+                    src={asset(item.src)}
                     alt={t(item.alt, locale)}
                     fill
                     sizes="(max-width: 768px) 100vw, 50vw"
@@ -269,7 +269,7 @@ export function CasePage({ demo, locale }: CasePageProps) {
               <div className="col-span-12 md:col-span-5">
                 <div className="frame aspect-[16/10] border border-line">
                   <Image
-                    src={next.cover.src}
+                    src={asset(next.cover.src)}
                     alt={t(next.cover.alt, locale)}
                     fill
                     sizes="(max-width: 768px) 100vw, 42vw"

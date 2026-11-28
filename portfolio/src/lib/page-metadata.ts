@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { site } from "@/content/site";
 import type { Locale } from "@/content/site";
+import { absolute, pageUrl } from "@/lib/site-url";
 
 type MetaInput = {
   locale: Locale;
@@ -19,7 +20,8 @@ export function buildMetadata({
 }: MetaInput): Metadata {
   const ruPath = path === "/" ? "/" : path;
   const enPath = path === "/" ? "/en" : `/en${path}`;
-  const canonical = locale === "ru" ? ruPath : enPath;
+  const canonical = pageUrl(locale === "ru" ? ruPath : enPath);
+  const imageUrl = absolute(image);
 
   return {
     title: { absolute: title },
@@ -27,8 +29,8 @@ export function buildMetadata({
     alternates: {
       canonical,
       languages: {
-        ru: ruPath,
-        en: enPath,
+        ru: pageUrl(ruPath),
+        en: pageUrl(enPath),
       },
     },
     openGraph: {
@@ -39,13 +41,13 @@ export function buildMetadata({
       siteName: site.name[locale],
       title,
       description,
-      images: [{ url: image, width: 1200, height: 630, alt: title }],
+      images: [{ url: imageUrl, width: 1200, height: 630, alt: title }],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [image],
+      images: [imageUrl],
     },
   };
 }

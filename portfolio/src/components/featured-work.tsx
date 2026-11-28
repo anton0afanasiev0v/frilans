@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import type { Demo } from "@/content/demos";
 import type { Locale } from "@/content/site";
-import { casePath, t } from "@/lib/locale";
+import { asset, casePath, t } from "@/lib/locale";
 import { cn } from "@/lib/utils";
 
 type FeaturedWorkProps = {
@@ -48,7 +48,7 @@ export function FeaturedWork({
             )}
           >
             <Image
-              src={demo.cover.src}
+              src={asset(demo.cover.src)}
               alt={t(demo.cover.alt, locale)}
               fill
               priority={priority}

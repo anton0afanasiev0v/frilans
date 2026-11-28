@@ -1,14 +1,13 @@
 import type { Demo } from "@/content/demos";
 import { site } from "@/content/site";
 import type { Locale } from "@/content/site";
+import { absolute, pageUrl, siteUrl } from "@/lib/site-url";
 
 type JsonLdProps =
   | { type: "profile"; locale: Locale }
   | { type: "work"; locale: Locale; demo: Demo };
 
 export function JsonLd(props: JsonLdProps) {
-  const base = `https://${site.domain}`;
-
   if (props.type === "work") {
     const { demo, locale } = props;
     const data = {
@@ -22,10 +21,12 @@ export function JsonLd(props: JsonLdProps) {
       creator: {
         "@type": "Person",
         name: site.name[props.locale],
-        url: base,
+        url: pageUrl("/"),
       },
-      url: `${base}${locale === "ru" ? "" : "/en"}/work/${demo.slug}`,
-      image: `${base}${demo.cover.src}`,
+      url: pageUrl(
+        locale === "ru" ? `/work/${demo.slug}` : `/en/work/${demo.slug}`,
+      ),
+      image: absolute(demo.cover.src),
       inLanguage: locale,
     };
 
@@ -42,10 +43,10 @@ export function JsonLd(props: JsonLdProps) {
     "@graph": [
       {
         "@type": "Person",
-        "@id": `${base}/#person`,
+        "@id": `${siteUrl}/#person`,
         name: site.name[props.locale],
         jobTitle: site.role[props.locale],
-        url: base,
+        url: pageUrl("/"),
         email: site.email,
         address: {
           "@type": "PostalAddress",
@@ -58,11 +59,11 @@ export function JsonLd(props: JsonLdProps) {
       },
       {
         "@type": "WebSite",
-        "@id": `${base}/#website`,
-        url: base,
+        "@id": `${siteUrl}/#website`,
+        url: pageUrl("/"),
         name: site.name[props.locale],
         inLanguage: props.locale,
-        publisher: { "@id": `${base}/#person` },
+        publisher: { "@id": `${siteUrl}/#person` },
       },
     ],
   };
