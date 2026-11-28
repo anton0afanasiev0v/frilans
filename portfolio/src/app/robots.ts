@@ -4,6 +4,7 @@ import { siteUrl } from "@/lib/site-url";
 export const dynamic = "force-static";
 
 const base = siteUrl;
+const origin = new URL(siteUrl).origin;
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -12,6 +13,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
     },
     sitemap: `${base}/sitemap.xml`,
-    host: base,
+    host: origin,
   };
 }
