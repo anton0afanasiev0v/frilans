@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#070b10">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@200..800&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+  <title>1 Аэроклуб СПб — 3D-полёт: прыжок с парашютом с высоты 4000 м</title>
+  <meta name="description" content="Интерактивный 3D-полёт над аэродромом: брифинг, взлёт, свободное падение с 4000 м и купол. Тандем-прыжок с инструктором в Санкт-Петербурге — Куммолово, Щеглово, Никольское.">
+  <meta property="og:title" content="1 Аэроклуб СПб — 3D-полёт с высоты 4000 м">
+  <meta property="og:description" content="Пройдите весь прыжок в интерактивной 3D-сцене: от аэродрома до приземления.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070b10'/%3E%3Cpath d='M10 40c12-2 22-8 32-20 3 8 2 16-4 22-8 7-19 6-28-2z' fill='%23ff6a2a'/%3E%3C/svg%3E">
+  <noscript>
+    <style>
+      #stage, .loader, .hud, .rail, .hotspots, .scroll-hint, .fallback-bar { display: none !important; }
+      .chapter { background: #070b10 center/cover no-repeat !important; height: auto !important; min-height: 100vh; }
+      .chapter[data-bg="hero"] { background-image: linear-gradient(90deg, rgba(5,9,13,.86), rgba(5,9,13,.25)), url('./img/photos/hero.jpg') !important; }
+      .chapter[data-bg="aff"] { background-image: linear-gradient(90deg, rgba(5,9,13,.86), rgba(5,9,13,.3)), url('./img/photos/aff.jpg') !important; }
+      .chapter[data-bg="freefall"] { background-image: linear-gradient(90deg, rgba(5,9,13,.86), rgba(5,9,13,.2)), url('./img/photos/freefall.jpg') !important; }
+      .chapter[data-bg="canopy"] { background-image: linear-gradient(90deg, rgba(5,9,13,.86), rgba(5,9,13,.2)), url('./img/photos/canopy.jpg') !important; }
+      .chapter[data-bg="landing"] { background-image: linear-gradient(90deg, rgba(5,9,13,.86), rgba(5,9,13,.3)), url('./img/photos/landing.jpg') !important; }
+      .reveal { opacity: 1 !important; transform: none !important; }
+    </style>
+  </noscript>
+  <script type="module" crossorigin src="./assets/index-CcY882qU.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BI3lAm6X.css">
+</head>
+<body>
+<a class="skip-link" href="#main" data-i18n="skip_to_content">Перейти к содержимому</a>
+
+<!-- 3D stage (fixed behind all chapters) -->
+<div class="stage" id="stage" aria-hidden="true">
+  <canvas id="scene"></canvas>
+  <div class="stage__tint"></div>
+  <div class="stage__vignette"></div>
+  <div class="stage__grain"></div>
+  <div class="stage__streaks" id="streaks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="stage__flash" id="flash"></div>
+</div>
+
+<!-- Loader -->
+<div class="loader" id="loader" role="status" aria-live="polite">
+  <div class="loader__inner">
+    <p class="loader__tag" data-t="loader_tag">1 АЭРОКЛУБ СПБ · ИНТЕРАКТИВНЫЙ ПОЛЁТ</p>
+    <div class="loader__alt"><span id="loader-alt">0000</span><span class="loader__alt-u">m</span></div>
+    <div class="loader__bar"><i id="loader-bar"></i></div>
+    <div class="loader__meta">
+      <span data-t="loader_loading">Подготовка сцены</span>
+      <span id="loader-pct">0%</span>
+    </div>
+  </div>
+</div>
+
+<!-- Header -->
+<header class="topbar" id="topbar">
+  <a class="brand" href="#ch-airfield" aria-label="1 Аэроклуб СПб — на главную">
+    <span class="brand__mark" aria-hidden="true">
+      <svg viewBox="0 0 40 40" width="34" height="34" fill="none">
+        <circle cx="20" cy="20" r="18.5" stroke="currentColor" stroke-opacity=".35"/>
+        <path d="M7 24.5c8-1.2 15-5.2 21.5-13.5 2.2 5.7 1.4 11.2-2.8 15.2C20.3 31 12.7 30.2 7 24.5Z" fill="#ff6a2a"/>
+        <path d="M13 28.5 27 14" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/>
+      </svg>
+    </span>
+    <span class="brand__text">
+      <strong>1 АЭРОКЛУБ</strong>
+      <small>СПБ · <span data-t="brand_sub">3D-полёт</span></small>
+    </span>
+  </a>
+
+  <nav class="topnav" aria-label="Основная навигация">
+    <a href="#ch-airfield" data-t="nav_flight">Полёт</a>
+    <a href="prices.html" data-i18n="nav_prices">Цены</a>
+    <a href="certificates.html" data-i18n="nav_certs">Сертификаты</a>
+    <a href="#contacts" data-i18n="nav_contacts">Контакты</a>
+  </nav>
+
+  <div class="topbar__actions">
+    <button class="icon-btn" id="sound-toggle" type="button" aria-pressed="false" aria-label="Включить звук" title="Включить звук">
+      <svg class="ico ico--sound-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+      <svg class="ico ico--sound-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="m17 9 5 6M22 9l-5 6"/></svg>
+    </button>
+
+    <div class="lang" id="lang-menu">
+      <button class="lang__trigger" id="lang-trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Язык интерфейса">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15.3 15.3 0 0 1 4 9 15.3 15.3 0 0 1-4 9 15.3 15.3 0 0 1-4-9 15.3 15.3 0 0 1 4-9z"/></svg>
+        <span id="lang-current">RU</span>
+        <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="lang__menu" id="lang-menu-list" role="menu" aria-labelledby="lang-trigger" hidden>
+        <button type="button" class="lang__opt is-active" role="menuitemradio" aria-checked="true" data-lang="ru">Русский</button>
+        <button type="button" class="lang__opt" role="menuitemradio" aria-checked="false" data-lang="en">English</button>
+        <button type="button" class="lang__opt" role="menuitemradio" aria-checked="false" data-lang="zh">中文</button>
+      </div>
+    </div>
+
+    <button class="btn btn--primary btn--sm topbar__cta" type="button" data-scroll-to="4" data-t="cta_book">Записаться</button>
+  </div>
+</header>
+
+<p class="fallback-bar" id="fallback-bar" data-t="fallback_note">3D-сцена недоступна на этом устройстве — показана фото-версия.</p>
+
+<!-- Flight HUD -->
+<div class="hud" id="hud" aria-hidden="true">
+  <div class="hud__cell">
+    <span class="hud__k">ALT</span>
+    <span class="hud__v" id="hud-alt">0000</span>
+    <span class="hud__u">m</span>
+  </div>
+  <div class="hud__cell">
+    <span class="hud__k">SPD</span>
+    <span class="hud__v" id="hud-spd">0</span>
+    <span class="hud__u">km/h</span>
+  </div>
+  <div class="hud__cell hud__cell--time" id="hud-time-cell">
+    <span class="hud__k">T</span>
+    <span class="hud__v" id="hud-time">55</span>
+    <span class="hud__u">s</span>
+  </div>
+  <div class="hud__cell hud__cell--phase">
+    <span class="hud__k">PHASE</span>
+    <span class="hud__v hud__v--phase" id="hud-phase">БРИФИНГ</span>
+  </div>
+</div>
+
+<!-- Chapter progress rail -->
+<nav class="rail" id="rail" aria-label="Этапы полёта">
+  <button type="button" class="rail__item is-active" data-goto="0" aria-current="step">
+    <span class="rail__num">01</span><span class="rail__bar"></span><span class="rail__label" data-t="rail_1">Брифинг</span>
+  </button>
+  <button type="button" class="rail__item" data-goto="1">
+    <span class="rail__num">02</span><span class="rail__bar"></span><span class="rail__label" data-t="rail_2">Высота</span>
+  </button>
+  <button type="button" class="rail__item" data-goto="2">
+    <span class="rail__num">03</span><span class="rail__bar"></span><span class="rail__label" data-t="rail_3">Падение</span>
+  </button>
+  <button type="button" class="rail__item" data-goto="3">
+    <span class="rail__num">04</span><span class="rail__bar"></span><span class="rail__label" data-t="rail_4">Купол</span>
+  </button>
+  <button type="button" class="rail__item" data-goto="4">
+    <span class="rail__num">05</span><span class="rail__bar"></span><span class="rail__label" data-t="rail_5">Земля</span>
+  </button>
+</nav>
+
+<!-- Scene hotspots (chapter 1) -->
+<div class="hotspots" id="hotspots">
+  <button type="button" class="hotspot" data-hotspot="plane" aria-label="Самолёт клуба">
+    <span class="hotspot__pulse"></span><span class="hotspot__dot"></span>
+    <span class="hotspot__label" data-t="hotspot_plane_t">Самолёт клуба</span>
+  </button>
+  <button type="button" class="hotspot" data-hotspot="rig" aria-label="Тандем-система">
+    <span class="hotspot__pulse"></span><span class="hotspot__dot"></span>
+    <span class="hotspot__label" data-t="hotspot_rig_t">Тандем-система</span>
+  </button>
+  <button type="button" class="hotspot" data-hotspot="cert" aria-label="Сертификат">
+    <span class="hotspot__pulse"></span><span class="hotspot__dot"></span>
+    <span class="hotspot__label" data-t="hotspot_cert_t">Сертификат</span>
+  </button>
+</div>
+<div class="hotspot-card glass" id="hotspot-card" role="dialog" aria-live="polite" hidden>
+  <button type="button" class="hotspot-card__close" id="hotspot-close" aria-label="Закрыть">×</button>
+  <h3 id="hotspot-card-title"></h3>
+  <p id="hotspot-card-text"></p>
+</div>
+
+<div class="scroll-hint" id="scroll-hint" aria-hidden="true">
+  <span data-t="cta_scroll">Скролльте, чтобы взлететь</span>
+  <i></i>
+</div>
+
+<main id="main">
+  <!-- 01 AIRFIELD -->
+  <section class="chapter chapter--airfield" data-chapter="0" data-bg="hero" id="ch-airfield" aria-labelledby="hero-title">
+    <div class="chapter__inner chapter__inner--hero">
+      <div class="hero-copy reveal">
+        <p class="kicker"><span class="kicker__dot"></span><span data-i18n="hero_badge">Тандем прыжки в Санкт-Петербурге</span></p>
+        <h1 id="hero-title">
+          <span class="h1__top" data-i18n="hero_h1_pre">Прыжок с парашютом в тандеме</span>
+          <em data-i18n="hero_h1_em">с высоты 4000 метров</em>
+        </h1>
+        <p class="lead" data-i18n="hero_lead">Свободное падение с 4000 м с сертифицированным инструктором. Тандем прыжки каждый день — строго по записи.</p>
+        <div class="hero-actions">
+          <button class="btn btn--primary" type="button" data-scroll-to="1">
+            <span data-t="cta_start">Начать полёт</span>
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+          </button>
+          <a class="btn btn--ghost" href="certificates.html" data-i18n="hero_cta_cert">Купить сертификат</a>
+        </div>
+        <p class="hero-meta" data-t="ch1_meta">от 13 000 ₽ · 3 аэродрома · высота до 4000 м</p>
+      </div>
+
+      <div class="scene-panel glass reveal">
+        <div class="scene-panel__row">
+          <span class="field-label" data-i18n="booking_field_airfield">Аэродром</span>
+          <div class="chips" data-airfield-group role="group" aria-label="Аэродром">
+            <button type="button" class="chip is-active" data-airfield="Куммолово" aria-pressed="true">Куммолово</button>
+            <button type="button" class="chip" data-airfield="Щеглово" aria-pressed="false">Щеглово</button>
+            <button type="button" class="chip" data-airfield="Никольское" aria-pressed="false">Никольское</button>
+          </div>
+        </div>
+        <div class="scene-panel__row scene-panel__row--split">
+          <div>
+            <span class="field-label" data-t="scene_light">Свет</span>
+            <div class="seg" data-light-group role="group" aria-label="Время суток">
+              <button type="button" class="seg__btn is-active" data-light="day" aria-pressed="true" data-t="light_day">День</button>
+              <button type="button" class="seg__btn" data-light="sunset" aria-pressed="false" data-t="light_sunset">Закат</button>
+            </div>
+          </div>
+          <p class="scene-hint">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5 10.5 20l2.2-6.3L19 11.5 4 4.5Z"/></svg>
+            <span data-t="scene_hint">Двигайте мышью, чтобы осмотреться. Нажмите на метки в сцене.</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 CLIMB -->
+  <section class="chapter chapter--climb" data-chapter="1" data-bg="aff" id="ch-climb" aria-labelledby="climb-title">
+    <div class="chapter__inner chapter__inner--right">
+      <article class="panel glass reveal">
+        <p class="kicker"><span data-t="ch2_kicker">02 — Набор высоты</span></p>
+        <h2 id="climb-title" data-t="ch2_title">15 минут до высоты 4000</h2>
+        <p class="lead" data-t="ch2_lead">Самолёт отрывается от полосы и уходит выше облаков. В кабине — только вы, инструктор и высотомер, который отсчитывает последние сотни метров.</p>
+        <ul class="checklist">
+          <li>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>
+            <span data-t="ch2_li1">Инструктаж и практика приземления</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>
+            <span data-t="ch2_li2">Подвесная система и тандем с инструктором</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>
+            <span data-t="ch2_li3">Свободное падение до 55 секунд</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>
+            <span data-t="ch2_li4">Купол типа «крыло» — 4–7 минут</span>
+          </li>
+        </ul>
+        <div class="weight-note">
+          <strong data-t="weight_title">Доплата за вес</strong>
+          <span data-t="weight_text">До 80 кг — без доплаты. От 80 кг — +1 000 ₽ за каждые полные или неполные 10 кг.</span>
+        </div>
+        <dl class="stats">
+          <div><dt data-i18n="hero_stat_1_v">10 000+</dt><dd data-i18n="hero_stat_1_u">прыжков совершено</dd></div>
+          <div><dt data-i18n="hero_stat_2_v">15+</dt><dd data-i18n="hero_stat_2_u">лет опыта инструкторов</dd></div>
+          <div><dt data-i18n="hero_stat_3_v">3</dt><dd data-i18n="hero_stat_3_u">аэродрома в СПб</dd></div>
+        </dl>
+      </article>
+    </div>
+  </section>
+
+  <!-- 03 FREEFALL -->
+  <section class="chapter chapter--freefall" data-chapter="2" data-bg="freefall" id="ch-freefall" aria-labelledby="freefall-title">
+    <div class="chapter__inner chapter__inner--left">
+      <article class="panel glass reveal">
+        <p class="kicker"><span data-t="ch3_kicker">03 — Свободное падение</span></p>
+        <h2 id="freefall-title" data-t="ch3_title">55 секунд на 200 км/ч</h2>
+        <p class="lead" data-i18n="step3_p">Вылет на высоту до 4000 м, выход из самолёта, падение до 55 сек со скоростью до 200 км/ч. Привязка — четырьмя карабинами.</p>
+        <div class="media-grid">
+          <div class="media-card">
+            <span class="media-card__t" data-i18n="media_master_t">Съёмка тандем-мастером</span>
+            <span class="media-card__p" data-i18n="media_master_p">2 500 ₽</span>
+            <span class="media-card__d" data-t="media_master_short">Камера в руке инструктора: эмоции и падение крупным планом.</span>
+          </div>
+          <div class="media-card">
+            <span class="media-card__t" data-i18n="media_operator_t">Воздушный оператор</span>
+            <span class="media-card__p" data-i18n="media_operator_p">7 500 ₽</span>
+            <span class="media-card__d" data-t="media_operator_short">Оператор летит рядом: кадры со стороны и раскрытие купола.</span>
+          </div>
+        </div>
+        <p class="hint-inline">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5 10.5 20l2.2-6.3L19 11.5 4 4.5Z"/></svg>
+          <span data-t="ch3_hint">Двигайте мышью — посмотрите по сторонам</span>
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 04 CANOPY -->
+  <section class="chapter chapter--canopy" data-chapter="3" data-bg="canopy" id="ch-canopy" aria-labelledby="canopy-title">
+    <div class="chapter__inner chapter__inner--right">
+      <article class="panel glass reveal">
+        <p class="kicker"><span data-t="ch4_kicker">04 — Под куполом</span></p>
+        <h2 id="canopy-title" data-t="ch4_title">4–7 минут тишины</h2>
+        <p class="lead" data-i18n="step4_p">Инструктор раскрывает купол, при желании передаёт управление. Снижение 4–7 минут. Приземление — мягко, на ноги инструктора.</p>
+        <div class="cond-list">
+          <div class="cond-row">
+            <span class="cond-row__t" data-t="c4_1_t">Погода</span>
+            <span class="cond-row__p" data-t="c4_1_p">Прыжки — только в световой день и при лётной погоде. При сильном ветре, дожде или тумане дата переносится.</span>
+          </div>
+          <div class="cond-row">
+            <span class="cond-row__t" data-t="c4_2_t">Возврат</span>
+            <span class="cond-row__p" data-t="c4_2_p">Сертификат можно вернуть в течение 2 недель с момента покупки — до даты прыжка.</span>
+          </div>
+          <div class="cond-row">
+            <span class="cond-row__t" data-t="c4_3_t">Высота</span>
+            <span class="cond-row__p" data-t="c4_3_p">До 4000 м. Приземление мягкое — на ноги инструктора.</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 05 LANDING / BOOKING -->
+  <section class="chapter chapter--landing" data-chapter="4" data-bg="landing" id="ch-landing" aria-labelledby="landing-title">
+    <div class="chapter__inner chapter__inner--right">
+      <article class="panel panel--booking glass reveal" id="booking">
+        <p class="kicker"><span data-t="ch5_kicker">05 — Приземление</span></p>
+        <h2 id="landing-title" data-t="ch5_title">Ваш прыжок</h2>
+        <p class="lead" data-t="ch5_lead">Выберите аэродром, дату и вес — стоимость пересчитается сразу.</p>
+
+        <form id="booking-form" novalidate>
+          <div class="field">
+            <span class="field-label" data-i18n="booking_field_airfield">Аэродром</span>
+            <div class="chips" data-airfield-group role="group" aria-label="Аэродром">
+              <button type="button" class="chip is-active" data-airfield="Куммолово" aria-pressed="true">Куммолово</button>
+              <button type="button" class="chip" data-airfield="Щеглово" aria-pressed="false">Щеглово</button>
+              <button type="button" class="chip" data-airfield="Никольское" aria-pressed="false">Никольское</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="field-date" data-i18n="booking_field_date">Дата прыжка</label>
+            <div class="date-row">
+              <input class="input input--date" type="date" id="field-date" name="date">
+              <div class="date-presets">
+                <button type="button" class="mini-chip" data-date-preset="today" data-i18n="date_today">Сегодня</button>
+                <button type="button" class="mini-chip" data-date-preset="tomorrow" data-i18n="date_tomorrow">Завтра</button>
+                <button type="button" class="mini-chip" data-date-preset="weekend" data-i18n="date_weekend">Ближайшие выходные</button>
+              </div>
+            </div>
+            <p class="field-error" id="date-error" role="alert" hidden data-t="error_date">Выберите дату прыжка</p>
+          </div>
+
+          <div class="field">
+            <label class="field-label" for="field-weight" data-i18n="booking_field_weight">Ваш вес, кг (необязательно)</label>
+            <input class="input" type="number" id="field-weight" name="weight" min="30" max="160" step="1" inputmode="numeric" placeholder="75" data-t-placeholder="weight_placeholder">
+          </div>
+
+          <div class="price-box" aria-live="polite">
+            <div class="price-row"><span data-i18n="price_jump">Тандем прыжок</span><span id="price-base">13 000 ₽</span></div>
+            <div class="price-row"><span data-i18n="price_surcharge">Доплата за вес</span><span id="price-surcharge">0 ₽</span></div>
+            <div class="price-row price-row--total"><span data-i18n="price_total">Итого</span><span id="price-total">13 000 ₽</span></div>
+          </div>
+
+          <button class="btn btn--primary btn--block" type="submit" id="booking-submit" data-t="submit_request">Отправить заявку</button>
+        </form>
+
+        <div class="booking-success" id="booking-success" role="status" hidden>
+          <span class="booking-success__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+          </span>
+          <h3 tabindex="-1" id="booking-success-title" data-i18n="booking_success_t">Заявка получена!</h3>
+          <p data-i18n="booking_success_p">Мы свяжемся с вами для подтверждения даты. После подтверждения вам на почту и в Telegram придёт детали прыжка: аэродром, время и инструктаж.</p>
+          <p class="booking-success__summary" id="booking-success-summary"></p>
+          <button class="btn btn--ghost" type="button" id="booking-reset" data-t="booking_reset">Изменить данные</button>
+        </div>
+
+        <p class="panel__note" data-t="booking_demo_note">Это демо-прототип: заявка не отправляется. Чтобы записаться, позвоните: 8 (812) 920-27-48.</p>
+      </article>
+    </div>
+  </section>
+</main>
+
+<!-- Outro: certificates, contacts, footer -->
+<footer class="outro" id="contacts">
+  <div class="container">
+    <section class="outro__certs" aria-labelledby="certs-title">
+      <div class="outro__head">
+        <div>
+          <p class="kicker"><span class="kicker__dot"></span><span data-t="outro_certs_kicker">Подарочные сертификаты</span></p>
+          <h2 id="certs-title" data-i18n="hero_cta_cert">Купить сертификат</h2>
+          <p class="lead" data-t="outro_certs_lead">Впечатление на всю жизнь — в подарок. 12 сертификатов: тандем, самостоятельный прыжок, детям и VIP. Получатель сам выбирает аэродром и дату.</p>
+        </div>
+        <a class="btn btn--ghost" href="certificates.html" data-i18n="certs_all_btn">Все сертификаты и покупка</a>
+      </div>
+      <div class="cert-grid" id="cert-mini-grid"></div>
+    </section>
+
+    <section class="outro__grid" aria-label="Контакты и ссылки">
+      <div class="outro__col outro__col--brand">
+        <a class="brand brand--footer" href="#ch-airfield">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" width="34" height="34" fill="none">
+              <circle cx="20" cy="20" r="18.5" stroke="currentColor" stroke-opacity=".35"/>
+              <path d="M7 24.5c8-1.2 15-5.2 21.5-13.5 2.2 5.7 1.4 11.2-2.8 15.2C20.3 31 12.7 30.2 7 24.5Z" fill="#ff6a2a"/>
+              <path d="M13 28.5 27 14" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="brand__text"><strong>1 АЭРОКЛУБ</strong><small>СПБ · <span data-t="brand_sub">3D-полёт</span></small></span>
+        </a>
+        <p class="outro__slogan" data-i18n="footer_slogan">Прыгайте с лучшими!</p>
+        <p class="outro__note" data-t="outro_disclaimer">Демо-прототип на основе открытых материалов 1aeroclubspb.ru. Не является официальным сайтом клуба.</p>
+      </div>
+
+      <div class="outro__col">
+        <h3 class="outro__h" data-i18n="nav_contacts">Контакты</h3>
+        <ul class="contact-list">
+          <li><a href="tel:+78129202748">8 (812) 920-27-48</a></li>
+          <li><a href="mailto:1aeroclubspb@mail.ru">1aeroclubspb@mail.ru</a></li>
+          <li><a href="https://t.me/SkydivingSPB" target="_blank" rel="noopener">Telegram: @SkydivingSPB</a></li>
+          <li><a href="https://vk.com/aeroclubspb1" target="_blank" rel="noopener">VK: vk.com/aeroclubspb1</a></li>
+        </ul>
+        <p class="outro__airfields" data-t="outro_airfields">Аэродромы: Куммолово · Щеглово · Никольское</p>
+      </div>
+
+      <div class="outro__col">
+        <h3 class="outro__h" data-t="outro_nav_title">Разделы</h3>
+        <ul class="contact-list">
+          <li><a href="#ch-airfield" data-t="nav_flight">Полёт</a></li>
+          <li><a href="prices.html" data-i18n="nav_prices">Цены</a></li>
+          <li><a href="certificates.html" data-i18n="nav_certs">Сертификаты</a></li>
+          <li><a href="#booking" data-t="cta_book">Записаться</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="outro__bottom">
+      <span data-i18n="footer_copy">© 2026 1 Аэроклуб СПб</span>
+      <span data-t="outro_credit">3D-сцена собрана процедурно в браузере · фото сертификатов — из материалов клуба</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,217 @@
+/* Shared reskin for the static prices & certificates pages — matches the 3D flight demo */
+:root,
+html[data-theme],
+html[data-theme="light"],
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --surface-0: #070b10;
+  --surface-1: #0c141c;
+  --surface-2: #131d27;
+  --surface-3: #1c2935;
+  --ink: #f2f6f8;
+  --ink-muted: #b3c1cb;
+  --ink-faint: #7b8a96;
+  --accent: #ff6a2a;
+  --accent-text: #ffb48c;
+  --accent-fill: #ff6a2a;
+  --accent-ink: #1b0b04;
+  --success: #4cc79a;
+  --signal: #ffb360;
+  --deep: #05090d;
+  --line: rgb(255 255 255 / 0.11);
+  --line-strong: rgb(255 255 255 / 0.2);
+  --grid: rgb(255 255 255 / 0.035);
+  --focus: #ffb48c;
+  --radius-base: 12px;
+  --radius-card: 18px;
+  --radius-pill: 999px;
+  --shadow-pop: 0 28px 70px -12px rgb(0 0 0 / 0.6);
+  --shadow-card: 0 24px 60px -26px rgb(0 0 0 / 0.7);
+}
+html {
+  background: #070b10;
+  scroll-behavior: smooth;
+}
+body {
+  background:
+    radial-gradient(1000px 600px at 85% -5%, rgb(255 106 42 / 0.1), transparent 60%),
+    radial-gradient(900px 600px at 0% 0%, rgb(56 120 190 / 0.14), transparent 60%),
+    #070b10 !important;
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+.theme-toggle {
+  display: none !important;
+}
+.site-header {
+  background: rgb(7 11 16 / 0.86) !important;
+  border-bottom: 1px solid var(--line);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+.logo {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display) !important;
+  font-size: 0.86rem !important;
+  font-weight: 600;
+  letter-spacing: 0.1em !important;
+  color: var(--ink) !important;
+  text-transform: none !important;
+  white-space: nowrap;
+}
+.logo .brandmark {
+  display: inline-flex;
+  color: #fff;
+}
+.logo__txt {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+  text-align: left;
+}
+.logo__txt small {
+  margin-top: 3px;
+  font-family: var(--font-body);
+  font-size: 0.56rem;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  color: var(--ink-muted);
+}
+.header-phone {
+  background: rgb(255 255 255 / 0.06) !important;
+  border: 1px solid var(--line) !important;
+  color: var(--ink) !important;
+}
+.header-phone:hover {
+  border-color: rgb(255 106 42 / 0.6) !important;
+}
+.site-nav a {
+  color: rgb(242 246 248 / 0.82) !important;
+}
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+  color: #fff !important;
+}
+.site-nav a[aria-current="page"]::after,
+.site-nav a.is-active::after {
+  background: var(--accent) !important;
+}
+.lang-trigger {
+  background: rgb(255 255 255 / 0.05) !important;
+  border-color: var(--line) !important;
+  color: var(--ink) !important;
+}
+.lang-popover {
+  background: #0c141c !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 14px !important;
+  box-shadow: var(--shadow-pop) !important;
+}
+.btn {
+  border-radius: 999px !important;
+  font-family: var(--font-body);
+  letter-spacing: 0.01em;
+}
+.btn--primary {
+  background: var(--accent-fill) !important;
+  border-color: var(--accent-fill) !important;
+  color: var(--accent-ink) !important;
+  box-shadow: 0 12px 34px rgb(255 106 42 / 0.28);
+}
+.btn--primary:hover {
+  background: #ff7f4c !important;
+  border-color: #ff7f4c !important;
+}
+.btn--ghost {
+  background: rgb(255 255 255 / 0.06) !important;
+  border-color: var(--line) !important;
+  color: var(--ink) !important;
+}
+.btn--ghost:hover {
+  background: rgb(255 255 255 / 0.13) !important;
+}
+.hero {
+  background:
+    radial-gradient(900px 520px at 80% 20%, rgb(255 106 42 / 0.14), transparent 65%),
+    linear-gradient(160deg, #0b141d 0%, #070b10 70%) !important;
+}
+.hero--compact {
+  padding-top: calc(var(--header-h) + 64px);
+}
+.hero__bg {
+  opacity: 0.28 !important;
+  filter: saturate(0.85) contrast(1.05);
+}
+.hero h1,
+.hero h2 {
+  font-family: var(--font-display);
+  font-weight: 300 !important;
+  letter-spacing: -0.03em !important;
+  color: var(--ink) !important;
+}
+.hero h1 em {
+  color: var(--accent-text) !important;
+}
+.hero__lead {
+  color: var(--ink-muted) !important;
+}
+.hero__badge {
+  background: rgb(255 255 255 / 0.06) !important;
+  border: 1px solid var(--line) !important;
+  color: var(--ink) !important;
+  border-radius: 999px !important;
+}
+.section {
+  background: transparent !important;
+}
+.section-head h2,
+.section h2 {
+  font-family: var(--font-display);
+  font-weight: 300;
+  letter-spacing: -0.025em;
+}
+.card,
+.price-card,
+.media-card,
+.cert-card,
+.booking,
+.checkout,
+.notice,
+.success,
+.cta-panel,
+.price-nav,
+.table-wrap {
+  border-radius: var(--radius-card) !important;
+  border-color: var(--line) !important;
+  background: linear-gradient(155deg, rgb(18 28 38 / 0.78), rgb(9 15 21 / 0.7)) !important;
+  box-shadow: 0 24px 60px -30px rgb(0 0 0 / 0.8);
+}
+.chip,
+.filter-chip,
+.mini-chip,
+.seg__btn {
+  border-radius: 999px !important;
+}
+.price-nav a.is-active {
+  border-color: var(--accent) !important;
+  color: var(--accent-text) !important;
+}
+.site-footer {
+  background: #05090d !important;
+  border-top: 1px solid var(--line);
+}
+.price-card--featured,
+.cert-card.is-selected {
+  border-color: rgb(255 106 42 / 0.6) !important;
+  box-shadow: 0 0 0 1px rgb(255 106 42 / 0.35), 0 24px 60px -30px rgb(0 0 0 / 0.8) !important;
+}
+.notice {
+  border-left: 3px solid var(--accent) !important;
+}
+@media (max-width: 760px) {
+  .logo__txt small {
+    display: none;
+  }
+}

@@ -21,6 +21,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Build 3D aeroclub demo
+        working-directory: aeroclub-3d
+        run: |
+          npm ci
+          npm run build
+          npm run verify
+
+      - name: Copy 3D aeroclub demo into portfolio public
+        run: |
+          rm -rf portfolio/public/demos/aeroclub-3d
+          mkdir -p portfolio/public/demos/aeroclub-3d
+          cp -R aeroclub-3d/dist/. portfolio/public/demos/aeroclub-3d/
+
       - uses: actions/setup-node@v4
         with:
           node-version: 22
