@@ -137,15 +137,15 @@ export function createCanopy(): CanopyRig {
 
   // Tandem pair
   const pair = new THREE.Group();
-  const passenger = createSittingSkydiver({ suit: 0xff6a2a, accent: 0xf4f5f6, helmet: 0xf2f4f6, rig: 0x1b2026 });
+  const passenger = createSittingSkydiver({ suit: 0xff6a2a, accent: 0xf4f5f6, helmet: 0xf2f4f6, rig: 0x1b2026 }, false, false);
   passenger.position.set(0, -0.18, 0.36);
-  const instructor = createSittingSkydiver({ suit: 0x1c3d5c, accent: 0xff6a2a, helmet: 0x23282d, rig: 0x1b2026 });
+  const instructor = createSittingSkydiver({ suit: 0x1c3d5c, accent: 0xff6a2a, helmet: 0x23282d, rig: 0x1b2026 }, true, true);
   instructor.position.set(0, -0.02, -0.3);
   instructor.scale.setScalar(1.04);
   pair.add(passenger, instructor);
   // Harness bridge between the two
-  const bridge = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.2, 0.55), riserMat);
-  bridge.position.set(0, 0.06, 0.03);
+  const bridge = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.14, 0.5), riserMat);
+  bridge.position.set(0, 0.04, 0.03);
   pair.add(bridge);
   group.add(pair);
 

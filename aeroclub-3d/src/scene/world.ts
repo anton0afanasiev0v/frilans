@@ -435,6 +435,8 @@ class CloudField {
         uTint: { value: new THREE.Color(0xffffff) },
       },
       vertexShader: /* glsl */ `
+        #include <common>
+        #include <logdepthbuf_pars_vertex>
         attribute vec3 aOffset;
         attribute vec2 aScale;
         attribute float aOpacity;
@@ -449,15 +451,19 @@ class CloudField {
           vec4 mv = modelViewMatrix * vec4(aOffset, 1.0);
           mv.xy += position.xy * aScale;
           gl_Position = projectionMatrix * mv;
+          #include <logdepthbuf_vertex>
         }
       `,
       fragmentShader: /* glsl */ `
+        #include <common>
+        #include <logdepthbuf_pars_fragment>
         uniform sampler2D uMap;
         uniform vec3 uTint;
         varying vec2 vUv;
         varying float vOpacity;
         varying float vShade;
         void main() {
+          #include <logdepthbuf_fragment>
           vec4 t = texture2D(uMap, vUv);
           float a = t.a * vOpacity;
           if (a < 0.01) discard;
@@ -509,15 +515,20 @@ export function createWorld(scene: THREE.Scene, quality: Quality): World {
       uSunGlow: { value: 1.0 },
     },
     vertexShader: /* glsl */ `
+      #include <common>
+      #include <logdepthbuf_pars_vertex>
       varying vec3 vWorldPosition;
       void main() {
         vec4 world = modelMatrix * vec4(position, 1.0);
         vWorldPosition = world.xyz;
         gl_Position = projectionMatrix * viewMatrix * world;
         gl_Position.z = gl_Position.w;
+        #include <logdepthbuf_vertex>
       }
     `,
     fragmentShader: /* glsl */ `
+      #include <common>
+      #include <logdepthbuf_pars_fragment>
       uniform vec3 uSunDir;
       uniform vec3 uZenith;
       uniform vec3 uMid;
@@ -526,6 +537,7 @@ export function createWorld(scene: THREE.Scene, quality: Quality): World {
       uniform float uSunGlow;
       varying vec3 vWorldPosition;
       void main() {
+        #include <logdepthbuf_fragment>
         vec3 dir = normalize(vWorldPosition - cameraPosition);
         float h = clamp(dir.y, -0.15, 1.0);
         float t = pow(clamp(h, 0.0, 1.0), 0.6);
@@ -593,7 +605,14 @@ export function createWorld(scene: THREE.Scene, quality: Quality): World {
   const grassTex = makeGrassTexture();
   const ground = new THREE.Mesh(
     new THREE.PlaneGeometry(24000, 24000, 1, 1),
-    new THREE.MeshStandardMaterial({ map: grassTex, roughness: 1, metalness: 0 }),
+    new THREE.MeshStandardMaterial({
+      map: grassTex,
+      roughness: 1,
+      metalness: 0,
+      polygonOffset: true,
+      polygonOffsetFactor: 1,
+      polygonOffsetUnits: 1,
+    }),
   );
   ground.rotation.x = -Math.PI / 2;
   ground.receiveShadow = true;
@@ -618,7 +637,13 @@ export function createWorld(scene: THREE.Scene, quality: Quality): World {
       const h = cellH * (0.6 + rndFields() * 0.26);
       const field = new THREE.Mesh(
         new THREE.PlaneGeometry(w, h),
-        new THREE.MeshStandardMaterial({ color: fieldColors[fieldIdx % fieldColors.length], roughness: 1 }),
+        new THREE.MeshStandardMaterial({
+          color: fieldColors[fieldIdx % fieldColors.length],
+          roughness: 1,
+          polygonOffset: true,
+          polygonOffsetFactor: -1,
+          polygonOffsetUnits: -1,
+        }),
       );
       field.rotation.x = -Math.PI / 2;
       field.position.set(cx, 0.95 + fieldIdx * 0.002, cz);
@@ -631,7 +656,14 @@ export function createWorld(scene: THREE.Scene, quality: Quality): World {
   // Runway
   const runway = new THREE.Mesh(
     new THREE.PlaneGeometry(30, 1000),
-    new THREE.MeshStandardMaterial({ map: makeRunwayTexture(), roughness: 0.92, metalness: 0.02 }),
+    new THREE.MeshStandardMaterial({
+      map: makeRunwayTexture(),
+      roughness: 0.92,
+      metalness: 0.02,
+      polygonOffset: true,
+      polygonOffsetFactor: -1,
+      polygonOffsetUnits: -1,
+    }),
   );
   runway.rotation.x = -Math.PI / 2;
   runway.position.set(0, 0.16, -240);
@@ -641,7 +673,14 @@ export function createWorld(scene: THREE.Scene, quality: Quality): World {
   // Apron
   const apron = new THREE.Mesh(
     new THREE.PlaneGeometry(62, 66),
-    new THREE.MeshStandardMaterial({ map: makeApronTexture(), roughness: 0.9, metalness: 0.02 }),
+    new THREE.MeshStandardMaterial({
+      map: makeApronTexture(),
+      roughness: 0.9,
+      metalness: 0.02,
+      polygonOffset: true,
+      polygonOffsetFactor: -1,
+      polygonOffsetUnits: -1,
+    }),
   );
   apron.rotation.x = -Math.PI / 2;
   apron.position.set(-27, 0.15, 12);
@@ -651,7 +690,13 @@ export function createWorld(scene: THREE.Scene, quality: Quality): World {
   // Taxiway from apron to runway
   const taxi = new THREE.Mesh(
     new THREE.PlaneGeometry(12, 70),
-    new THREE.MeshStandardMaterial({ color: 0x5c605d, roughness: 0.95 }),
+    new THREE.MeshStandardMaterial({
+      color: 0x5c605d,
+      roughness: 0.95,
+      polygonOffset: true,
+      polygonOffsetFactor: -1,
+      polygonOffsetUnits: -1,
+    }),
   );
   taxi.rotation.x = -Math.PI / 2;
   taxi.rotation.z = 0.42;

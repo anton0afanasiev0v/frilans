@@ -116,6 +116,7 @@ export class FlightScene {
       powerPreference: "high-performance",
       alpha: false,
       stencil: false,
+      logarithmicDepthBuffer: true,
     });
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, this.pixelRatioCap));
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -125,7 +126,7 @@ export class FlightScene {
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
     this.scene = new THREE.Scene();
-    this.camera = new THREE.PerspectiveCamera(52, 1, 0.2, 60000);
+    this.camera = new THREE.PerspectiveCamera(52, 1, 0.2, 25000);
 
     this.world = createWorld(this.scene, this.quality);
     this.world.applyEnvironment(this.renderer);
@@ -276,7 +277,6 @@ export class FlightScene {
       this.setPlaneAtPark();
       this.plane.group.visible = true;
       this.certBoard.visible = true;
-      this.world.setAirfieldDetail(true);
       this.updateHotspotAnchors();
       this.hotspotsActive = true;
 
@@ -303,7 +303,6 @@ export class FlightScene {
       this.world.setShadowTarget(-30, 0, 0);
     } else if (chapter === 1) {
       // ---------- 02 CLIMB ----------
-      this.world.setAirfieldDetail(cam.position.y < 170 && u < 0.45);
       const g = this.plane.group;
       const rollEnd = 0.3;
       const rollDist = 430;
@@ -359,7 +358,6 @@ export class FlightScene {
     } else if (chapter === 2) {
       // ---------- 03 FREEFALL ----------
       this.plane.group.visible = false;
-      this.world.setAirfieldDetail(false);
       const alt = lerp(3970, 1360, Math.pow(u, 1.12));
       const fallVel = Math.pow(clamp(u, 0, 1), 0.25);
       const camX = -26 + Math.sin(time * 0.35) * 1.4 - u * 14;
@@ -407,7 +405,6 @@ export class FlightScene {
     } else if (chapter === 3) {
       // ---------- 04 CANOPY ----------
       this.plane.group.visible = false;
-      this.world.setAirfieldDetail(false);
       const alt = lerp(1480, 275, smoothstep(0, 1, u) * 0.55 + u * 0.45);
       const centerX = lerp(-64, -10, u);
       const centerZ = lerp(-1010, -220, u);
@@ -445,7 +442,6 @@ export class FlightScene {
     } else {
       // ---------- 05 LANDING ----------
       this.setPlaneAtPark();
-      this.world.setAirfieldDetail(true);
       const angle = 0.66 + u * 0.18 + px * 0.2;
       const radius = lerp(25, 22, u);
       const height = lerp(2.2, 3.4, smoothstep(0, 1, u)) - py * 0.5;
@@ -469,17 +465,12 @@ export class FlightScene {
 
     this.plane.update(dt);
     this.camera.fov = lerp(this.camera.fov, this.baseFov(fovTarget), 1 - Math.exp(-dt * 3));
-    // Keep close objects (buddies, canopy) unclipped while retaining enough depth
-    // precision for distant fields: tiny near values in POV chapters.
-    const nearTarget =
-      chapter === 2 || chapter === 3
-        ? 0.4
-        : chapter === 1
-          ? clamp(cam.position.y * 0.0012, 0.2, 2.0)
-          : 0.2;
-    if (Math.abs(cam.near - nearTarget) / cam.near > 0.12) {
-      cam.near = nearTarget;
-    }
+    // Keep close objects (buddies, canopy) unclipped. Depth precision is
+    // handled by the logarithmic depth buffer, so near can stay small and
+    // change smoothly instead of popping between steps.
+    const nearTarget = chapter === 2 || chapter === 3 ? 0.35 : 0.2;
+    cam.near = damp(cam.near, nearTarget, 8, dt);
+    if (Math.abs(cam.near - nearTarget) < 0.0005) cam.near = nearTarget;
     this.camera.updateProjectionMatrix();
     this.world.setFogFactor(fogFactor);
     this.world.setExposureBoost(exposureBoost);

@@ -3,7 +3,7 @@ import "./style.css";
 import { EXTRA, type Lang } from "./i18n-extra";
 import { FlightScene, type HotspotProjection, type PointerState } from "./scene/flight";
 import { FlightAudio } from "./audio";
-import { clamp, formatNumber, smoothstep } from "./scene/utils";
+import { clamp, damp, formatNumber, smoothstep } from "./scene/utils";
 
 const $ = <T extends Element>(sel: string, root: ParentNode = document) => root.querySelector(sel) as T | null;
 const $$ = <T extends Element>(sel: string, root: ParentNode = document) => Array.from(root.querySelectorAll(sel)) as T[];
@@ -560,6 +560,9 @@ async function boot() {
   let last = performance.now();
   let elapsed = 0;
   let frames = 0;
+  // Camera progress lags scroll slightly and catches up smoothly; UI/HUD still
+  // use the exact scroll value. Snap on chapter change to avoid cross-fading cuts.
+  const flightTl = { chapter: 0, u: 0 };
   const loop = (now: number) => {
     requestAnimationFrame(loop);
     const dt = Math.min(0.05, Math.max(0.001, (now - last) / 1000));
@@ -569,8 +572,15 @@ async function boot() {
     if (!flight) return;
 
     const tl = getTimeline();
+    if (flightTl.chapter !== tl.chapter) {
+      flightTl.chapter = tl.chapter;
+      flightTl.u = tl.u;
+    } else {
+      flightTl.u = damp(flightTl.u, tl.u, 9, dt);
+      if (Math.abs(flightTl.u - tl.u) < 0.0002) flightTl.u = tl.u;
+    }
     updateChapterUI(tl.chapter, tl.u, elapsed);
-    flight.update({ chapter: tl.chapter, u: tl.u, pointer, time: elapsed, dt });
+    flight.update({ chapter: flightTl.chapter, u: flightTl.u, pointer, time: elapsed, dt });
     flight.render();
     updateHud(tl.chapter, tl.u);
     positionHotspots(flight.hotspots);
